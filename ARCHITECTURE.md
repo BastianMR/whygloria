@@ -368,6 +368,29 @@ regime, materia keyword) over the whole corpus, with the status of every entry.
 Documents without a value for a dimension are listed as `unclassified`, never
 dropped. `GLOSSARY.md` is the only hand-maintained file in that layer.
 
+## Legal norm register
+
+`scripts/legal_norms.py` writes `navigation/legal-norms.md` and
+`navigation/legal-norms.json`: the laws this corpus cites — `DL 824`, `Ley 20.780`,
+`Código Tributario`, `LIR` — resolved to the identifiers [BCN Linked Open
+Data](https://datos.bcn.cl) publishes for them, with the official title, publish
+date, every version date and the version in force at the newest `fecha` in the
+corpus. It is a derived layer like `navigation/`: nothing is downloaded, no norm
+text is copied, and the corpus stays append-only.
+
+Three limits are deliberate. **Article level does not resolve**:
+`bcn-resources#Articulo` only hangs off bill documents, so `art. 42 N° 1 de la LIR`
+resolves to DL 824 and never to its article 42. **A DFL number is not an identity**:
+BCN holds 141 norms numbered *DFL 2*, so a citation that names no year stays
+unresolved with the count of candidates instead of being guessed. **Versions come
+from `max(versionDate)`**, because `bcn-norms#isLatestVersion` is unreliable — it
+points at 2012-02-08 for DL 824 although a 2016 version exists.
+
+The licence differs from the rest of the repository. The `MD_*`/`PDF_*` documents
+are SII publications mirrored under the SII site terms; this layer reads only the
+citations the corpus writes and takes identifiers, titles and dates from BCN LOD,
+which is **CC-BY** and requires attribution — carried in the generated file.
+
 ## How to work with it
 
 ### Reading

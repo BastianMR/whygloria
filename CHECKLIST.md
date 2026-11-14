@@ -120,7 +120,13 @@ document whose row prints no number. See `ARCHITECTURE.md`.
   Regenerates `series/*.csv` from the corpus. Deterministic; CI fails if it drifts.
 - [ ] **11. Rebuild the navigation indexes** — `python scripts/navigation.py`
   Regenerates `navigation/` from frontmatter. Deterministic; CI fails if it drifts.
-- [ ] **12. Commit** — review `git status`, then commit.
+- [ ] **12. Rebuild the legal norm register** — `python scripts/legal_norms.py`
+  Regenerates `navigation/legal-norms.md` and `navigation/legal-norms.json` from the
+  citations in the corpus, resolved against BCN Linked Open Data. Needs the network:
+  it pauses between queries and retries with backoff, and exits non-zero without
+  writing when the endpoint does not answer. Deterministic: two runs write identical
+  files. Does not resolve article numbers — see `ARCHITECTURE.md`.
+- [ ] **13. Commit** — review `git status`, then commit.
 
 ## Matching a source to its concept
 

@@ -1,0 +1,1643 @@
+{
+  "schema": 1,
+  "layer": "legal-norms",
+  "generated_by": "python scripts/legal_norms.py",
+  "source": {
+    "name": "BCN Linked Open Data",
+    "endpoint": "https://datos.bcn.cl/sparql",
+    "url": "https://datos.bcn.cl",
+    "licence": "CC-BY",
+    "attribution": "Fuente: Biblioteca del Congreso Nacional de Chile, datos.bcn.cl, CC-BY",
+    "text_copied": false
+  },
+  "article_level": {
+    "resolved": false,
+    "reason": "bcn-resources#Articulo only hangs off bill documents; a norm has no article nodes"
+  },
+  "rules": {
+    "citation_extraction": "`ref_legal` plus the body text of every concept in MD_CIRCULARES, MD_RESOLUCIONES, MD_OFICIOS, MD_FORMULARIOS; a citation is a head (DL, DFL, Ley), its number, and for a DFL the year the tail states; bare `IVA` is the tax and is not counted",
+    "norm_resolution": "bcn-norms#type + bcn-norms#hasNumber, narrowed by bcn-norms#publishDate when the number is not unique; the six norms the SII points at are picked by the bcn-norms#leychileCode the research pass established, so a wrong URI is never registered",
+    "concept_count": "concepts that cite the norm at least once",
+    "version": "the latest version is max(versionDate); bcn-norms#isLatestVersion is unreliable and is not read",
+    "in_force": "the version in force at a date is the newest versionDate at or before it; as_of is the newest `fecha` in the corpus unless --as-of overrides it",
+    "title": "the longest rdfs:label BCN publishes for the norm, ties alphabetically"
+  },
+  "as_of": "2026-11-11",
+  "counts": {
+    "concepts_scanned": 7558,
+    "concepts_citing": 7000,
+    "norms_catalogued": 15,
+    "norms_cited": 15,
+    "norms_resolved": 13,
+    "norms_unresolved": 2,
+    "distinct_citation_forms": 308,
+    "citations": 23150
+  },
+  "norms": [
+    {
+      "id": "codigo-civil",
+      "label": "Código Civil (D.F.L. 1, de 2000, de Justicia)",
+      "lookup": "bcn-norms#type dfl, bcn-norms#hasNumber 1, bcn-norms#publishDate year 2000, bcn-norms#leychileCode 172986",
+      "status": "resolved",
+      "bcn": {
+        "uri": "http://datos.bcn.cl/recurso/cl/dfl/ministerio-de-justicia/2000-05-30/1",
+        "title": "FIJA TEXTO REFUNDIDO, COORDINADO Y SISTEMATIZADO DEL CODIGO CIVIL; DE LA LEY Nº4.808, SOBRE REGISTRO CIVIL, DE LA LEY Nº17.344, QUE AUTORIZA CAMBIO DE NOMBRES Y APELLIDOS, DE LA LEY Nº 16.618, LEY DE MENORES, DE LA LEY Nº 14.908, SOBRE ABANDONO DE FAMILIA Y PAGO DE PENSIONES ALIMENTICIAS, Y DE LA LEY Nº16.271, DE IMPUESTO A LAS HERENCIAS, ASIGNACIONES Y DONACIONES",
+        "type": "Decreto con Fuerza de Ley",
+        "leychile_code": 172986,
+        "number": "1",
+        "publish_date": "2000-05-30",
+        "promulgation_date": "2000-05-16",
+        "versions": 27,
+        "first_version_date": "2000-05-30",
+        "latest_version_date": "2012-02-17",
+        "latest_version_uri": "http://datos.bcn.cl/recurso/cl/dfl/ministerio-de-justicia/2000-05-30/1/es@2012-02-17",
+        "in_force_at": {
+          "as_of": "2026-11-11",
+          "version_date": "2012-02-17",
+          "version_uri": "http://datos.bcn.cl/recurso/cl/dfl/ministerio-de-justicia/2000-05-30/1/es@2012-02-17"
+        }
+      },
+      "concept_count": 643,
+      "forms": [
+        {
+          "form": "Código Civil",
+          "count": 608
+        },
+        {
+          "form": "CÓDIGO CIVIL",
+          "count": 90
+        },
+        {
+          "form": "Decreto con Fuerza de Ley N° 1",
+          "count": 21
+        },
+        {
+          "form": "D.F.L. N° 1",
+          "count": 8
+        },
+        {
+          "form": "D.F.L N° 1",
+          "count": 5
+        },
+        {
+          "form": "Decreto con Fuerza de Ley N°1",
+          "count": 3
+        },
+        {
+          "form": "decreto con fuerza de ley N° 1",
+          "count": 3
+        },
+        {
+          "form": "D.F.L. N°1",
+          "count": 2
+        },
+        {
+          "form": "DFL N° 1",
+          "count": 2
+        },
+        {
+          "form": "DFL Nº 1",
+          "count": 2
+        },
+        {
+          "form": "CODIGO CIVIL",
+          "count": 1
+        },
+        {
+          "form": "Código civil",
+          "count": 1
+        },
+        {
+          "form": "D.F.L N°1",
+          "count": 1
+        },
+        {
+          "form": "D.F.L Nº1",
+          "count": 1
+        },
+        {
+          "form": "Decreto con Fuerza de Ley Nº 1",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "dfl-1",
+      "label": "Decreto con Fuerza de Ley 1, sin año en la cita",
+      "lookup": "bcn-norms#type dfl, bcn-norms#hasNumber 1",
+      "status": "unresolved",
+      "candidates": 241,
+      "reason": "241 norms in BCN answer this query; the citation names no year or organism that would pick one",
+      "concept_count": 194,
+      "forms": [
+        {
+          "form": "Decreto con Fuerza de Ley N° 1",
+          "count": 71
+        },
+        {
+          "form": "D.F.L. N° 1",
+          "count": 50
+        },
+        {
+          "form": "DFL N° 1",
+          "count": 26
+        },
+        {
+          "form": "D.F.L N° 1",
+          "count": 18
+        },
+        {
+          "form": "D.F.L. N°1",
+          "count": 17
+        },
+        {
+          "form": "Decreto con Fuerza de Ley N°1",
+          "count": 14
+        },
+        {
+          "form": "D.F.L N°1",
+          "count": 7
+        },
+        {
+          "form": "decreto con fuerza de ley N° 1",
+          "count": 7
+        },
+        {
+          "form": "Decreto con Fuerza de Ley N° 01",
+          "count": 5
+        },
+        {
+          "form": "Decreto con Fuerza de Ley Nº 1",
+          "count": 5
+        },
+        {
+          "form": "DECRETO CON FUERZA DE LEY N° 1",
+          "count": 4
+        },
+        {
+          "form": "DFL N°1",
+          "count": 4
+        },
+        {
+          "form": "DFL Nº 1",
+          "count": 3
+        },
+        {
+          "form": "decreto con fuerza de ley N°1",
+          "count": 3
+        },
+        {
+          "form": "D.F.L N° 01",
+          "count": 2
+        },
+        {
+          "form": "D.F.L Nº1",
+          "count": 2
+        },
+        {
+          "form": "D.F.L. N° 01",
+          "count": 2
+        },
+        {
+          "form": "D.F.L. Nº 1",
+          "count": 2
+        },
+        {
+          "form": "D.F.L. Nº1",
+          "count": 2
+        },
+        {
+          "form": "D.F.L Nº 1",
+          "count": 1
+        },
+        {
+          "form": "DECRETO CON FUERZA DE LEY N°1",
+          "count": 1
+        },
+        {
+          "form": "DFL 1",
+          "count": 1
+        },
+        {
+          "form": "DFL N° 01",
+          "count": 1
+        },
+        {
+          "form": "Decreto con Fuerza de Ley 1",
+          "count": 1
+        },
+        {
+          "form": "Decreto con fuerza de Ley N°1",
+          "count": 1
+        },
+        {
+          "form": "decreto con fuerza de ley Nº 1",
+          "count": 1
+        },
+        {
+          "form": "decreto con fuerza de ley Nº1",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "dfl-1-1998",
+      "label": "Decreto con Fuerza de Ley 1, de 1998 (Impuesto Territorial)",
+      "lookup": "bcn-norms#type dfl, bcn-norms#hasNumber 1, bcn-norms#publishDate year 1998, bcn-norms#leychileCode 128563",
+      "status": "resolved",
+      "bcn": {
+        "uri": "http://datos.bcn.cl/recurso/cl/dfl/ministerio-de-hacienda/1998-12-16/1",
+        "title": "FIJA TEXTO REFUNDIDO, COORDINADO, SISTEMATIZADO Y ACTUALIZADO DE LA LEY NUMERO 17.235 SOBRE IMPUESTO TERRITORIAL",
+        "type": "Decreto con Fuerza de Ley",
+        "leychile_code": 128563,
+        "number": "1",
+        "publish_date": "1998-12-16",
+        "promulgation_date": "1998-07-01",
+        "versions": 6,
+        "first_version_date": "1998-12-16",
+        "latest_version_date": "2010-02-19",
+        "latest_version_uri": "http://datos.bcn.cl/recurso/cl/dfl/ministerio-de-hacienda/1998-12-16/1/es@2010-02-19",
+        "in_force_at": {
+          "as_of": "2026-11-11",
+          "version_date": "2010-02-19",
+          "version_uri": "http://datos.bcn.cl/recurso/cl/dfl/ministerio-de-hacienda/1998-12-16/1/es@2010-02-19"
+        }
+      },
+      "concept_count": 21,
+      "forms": [
+        {
+          "form": "Decreto con Fuerza de Ley N° 1",
+          "count": 17
+        },
+        {
+          "form": "Decreto con Fuerza de Ley Nº 1",
+          "count": 2
+        },
+        {
+          "form": "Decreto con Fuerza de Ley N°1",
+          "count": 1
+        },
+        {
+          "form": "decreto con fuerza de ley Nº 1",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "dfl-2",
+      "label": "Decreto con Fuerza de Ley 2, sin año en la cita",
+      "lookup": "bcn-norms#type dfl, bcn-norms#hasNumber 2",
+      "status": "unresolved",
+      "candidates": 141,
+      "reason": "141 norms in BCN answer this query; the citation names no year or organism that would pick one",
+      "concept_count": 87,
+      "forms": [
+        {
+          "form": "DFL N° 2",
+          "count": 45
+        },
+        {
+          "form": "D.F.L. N° 2",
+          "count": 14
+        },
+        {
+          "form": "Decreto con Fuerza de Ley N° 2",
+          "count": 14
+        },
+        {
+          "form": "DFL2",
+          "count": 6
+        },
+        {
+          "form": "D.F.L. N°2",
+          "count": 5
+        },
+        {
+          "form": "DECRETO CON FUERZA DE LEY N° 2",
+          "count": 4
+        },
+        {
+          "form": "DFL 2",
+          "count": 4
+        },
+        {
+          "form": "DFL N°2",
+          "count": 4
+        },
+        {
+          "form": "DFL Nº 2",
+          "count": 3
+        },
+        {
+          "form": "Decreto con Fuerza de Ley Nº 2",
+          "count": 3
+        },
+        {
+          "form": "D.F.L N° 2",
+          "count": 2
+        },
+        {
+          "form": "Decreto con Fuerza de ley N° 2",
+          "count": 2
+        },
+        {
+          "form": "decreto con fuerza de ley N° 2",
+          "count": 2
+        },
+        {
+          "form": "D.F.L N°2",
+          "count": 1
+        },
+        {
+          "form": "D.F.L. 2",
+          "count": 1
+        },
+        {
+          "form": "D.F.L.2",
+          "count": 1
+        },
+        {
+          "form": "D.F.L.Nº 2",
+          "count": 1
+        },
+        {
+          "form": "DECRETO CON FUERZA DE LEY N°2",
+          "count": 1
+        },
+        {
+          "form": "DFL Nº2",
+          "count": 1
+        },
+        {
+          "form": "Decreto con Fuerza de Ley N°2",
+          "count": 1
+        },
+        {
+          "form": "Decreto con Fuerza de Ley Nº2",
+          "count": 1
+        },
+        {
+          "form": "decreto con fuerza de ley Nº 2",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "dfl-2-1959",
+      "label": "Decreto con Fuerza de Ley 2, de 1959 (Plan Habitacional)",
+      "lookup": "bcn-norms#type dfl, bcn-norms#hasNumber 2, bcn-norms#publishDate year 1959",
+      "status": "resolved",
+      "bcn": {
+        "uri": "http://datos.bcn.cl/recurso/cl/dfl/ministerio-de-hacienda/1959-07-31/2",
+        "title": "FIJA TEXTO DEFINITIVO DEL DFL 2, DE 1959, SOBRE PLAN HABITACIONAL.",
+        "type": "Decreto con Fuerza de Ley",
+        "leychile_code": 3483,
+        "number": "2",
+        "publish_date": "1959-07-31",
+        "promulgation_date": "",
+        "versions": 1,
+        "first_version_date": "1959-07-31",
+        "latest_version_date": "1959-07-31",
+        "latest_version_uri": "http://datos.bcn.cl/recurso/cl/dfl/ministerio-de-hacienda/1959-07-31/2/es@1959-07-31",
+        "in_force_at": {
+          "as_of": "2026-11-11",
+          "version_date": "1959-07-31",
+          "version_uri": "http://datos.bcn.cl/recurso/cl/dfl/ministerio-de-hacienda/1959-07-31/2/es@1959-07-31"
+        }
+      },
+      "concept_count": 65,
+      "forms": [
+        {
+          "form": "Decreto con Fuerza de Ley N° 2",
+          "count": 37
+        },
+        {
+          "form": "DFL N° 2",
+          "count": 18
+        },
+        {
+          "form": "DECRETO CON FUERZA DE LEY N° 2",
+          "count": 14
+        },
+        {
+          "form": "D.F.L. N° 2",
+          "count": 13
+        },
+        {
+          "form": "D.F.L N° 2",
+          "count": 4
+        },
+        {
+          "form": "D.F.L. 2",
+          "count": 3
+        },
+        {
+          "form": "DFL Nº 2",
+          "count": 3
+        },
+        {
+          "form": "D.F.L. N°2",
+          "count": 2
+        },
+        {
+          "form": "D.F.L Nº 2",
+          "count": 1
+        },
+        {
+          "form": "D.F.L. Nº 2",
+          "count": 1
+        },
+        {
+          "form": "DECRETO CON FUERZA DE LEY N°2",
+          "count": 1
+        },
+        {
+          "form": "DFL 2",
+          "count": 1
+        },
+        {
+          "form": "Decreto con Fuerza de ley N° 2",
+          "count": 1
+        },
+        {
+          "form": "decreto con fuerza de ley N° 2",
+          "count": 1
+        },
+        {
+          "form": "decreto con fuerza de ley Nº 2",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "dfl-2-2001",
+      "label": "Decreto con Fuerza de Ley 2, de 2001 (Zonas Francas)",
+      "lookup": "bcn-norms#type dfl, bcn-norms#hasNumber 2, bcn-norms#publishDate year 2001",
+      "status": "resolved",
+      "bcn": {
+        "uri": "http://datos.bcn.cl/recurso/cl/dfl/ministerio-de-hacienda/2001-08-10/2",
+        "title": "APRUEBA EL TEXTO REFUNDIDO, COORDINADO Y SISTEMATIZADO DEL DECRETO CON FUERZA DE LEY Nº341, DE 1977, DEL MINISTERIO DE HACIENDA, SOBRE ZONAS FRANCAS",
+        "type": "Decreto con Fuerza de Ley",
+        "leychile_code": 188367,
+        "number": "2",
+        "publish_date": "2001-08-10",
+        "promulgation_date": "2001-04-18",
+        "versions": 6,
+        "first_version_date": "2001-08-10",
+        "latest_version_date": "2011-01-01",
+        "latest_version_uri": "http://datos.bcn.cl/recurso/cl/dfl/ministerio-de-hacienda/2001-08-10/2/es@2011-01-01",
+        "in_force_at": {
+          "as_of": "2026-11-11",
+          "version_date": "2011-01-01",
+          "version_uri": "http://datos.bcn.cl/recurso/cl/dfl/ministerio-de-hacienda/2001-08-10/2/es@2011-01-01"
+        }
+      },
+      "concept_count": 29,
+      "forms": [
+        {
+          "form": "Decreto con Fuerza de Ley N° 2",
+          "count": 14
+        },
+        {
+          "form": "DFL N° 2",
+          "count": 8
+        },
+        {
+          "form": "D.F.L. N° 2",
+          "count": 6
+        },
+        {
+          "form": "DECRETO CON FUERZA DE LEY N° 2",
+          "count": 6
+        },
+        {
+          "form": "decreto con fuerza de ley N° 2",
+          "count": 2
+        },
+        {
+          "form": "D. F.L. N° 2",
+          "count": 1
+        },
+        {
+          "form": "DFL 2",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "dl-3475",
+      "label": "Decreto Ley 3475 (Ley de Timbres y Estampillas)",
+      "lookup": "bcn-norms#type dl, bcn-norms#hasNumber 3475, bcn-norms#leychileCode 7137",
+      "status": "resolved",
+      "bcn": {
+        "uri": "http://datos.bcn.cl/recurso/cl/dl/ministerio-de-hacienda/1980-09-04/3475",
+        "title": "MODIFICA LA LEY DE TIMBRES Y ESTAMPILLAS CONTENIDA EN EL DECRETO LEY N° 619, DE 1974",
+        "type": "Decreto Ley",
+        "leychile_code": 7137,
+        "number": "3475",
+        "publish_date": "1980-09-04",
+        "promulgation_date": "1980-08-29",
+        "versions": 50,
+        "first_version_date": "1980-11-01",
+        "latest_version_date": "2012-01-01",
+        "latest_version_uri": "http://datos.bcn.cl/recurso/cl/dl/ministerio-de-hacienda/1980-09-04/3475/es@2012-01-01",
+        "in_force_at": {
+          "as_of": "2026-11-11",
+          "version_date": "2012-01-01",
+          "version_uri": "http://datos.bcn.cl/recurso/cl/dl/ministerio-de-hacienda/1980-09-04/3475/es@2012-01-01"
+        }
+      },
+      "concept_count": 70,
+      "forms": [
+        {
+          "form": "Decreto Ley N° 3.475",
+          "count": 42
+        },
+        {
+          "form": "D.L. N° 3.475",
+          "count": 25
+        },
+        {
+          "form": "D.L. N°3.475",
+          "count": 14
+        },
+        {
+          "form": "D.L N° 3.475",
+          "count": 8
+        },
+        {
+          "form": "decreto ley N° 3.475",
+          "count": 6
+        },
+        {
+          "form": "decreto ley Nº 3.475",
+          "count": 4
+        },
+        {
+          "form": "Decreto Ley N° 3475",
+          "count": 3
+        },
+        {
+          "form": "Decreto Ley Nº 3.475",
+          "count": 3
+        },
+        {
+          "form": "Decreto Ley Nº 3475",
+          "count": 3
+        },
+        {
+          "form": "D. L. 3.475",
+          "count": 2
+        },
+        {
+          "form": "D.L. 3.475",
+          "count": 2
+        },
+        {
+          "form": "D.L. N° 3475",
+          "count": 2
+        },
+        {
+          "form": "Decreto Ley 3.475",
+          "count": 2
+        },
+        {
+          "form": "Decreto Ley N°3.475",
+          "count": 2
+        },
+        {
+          "form": "D. L. N° 3.475",
+          "count": 1
+        },
+        {
+          "form": "D.L 3475",
+          "count": 1
+        },
+        {
+          "form": "D.L. 3475",
+          "count": 1
+        },
+        {
+          "form": "D.L. N°3475",
+          "count": 1
+        },
+        {
+          "form": "DECRETO LEY Nº 3475",
+          "count": 1
+        },
+        {
+          "form": "DL N° 3.475",
+          "count": 1
+        },
+        {
+          "form": "DL N° 3475",
+          "count": 1
+        },
+        {
+          "form": "Decreto Ley N°3475",
+          "count": 1
+        },
+        {
+          "form": "decreto ley 3475",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "dl-824",
+      "label": "Decreto Ley 824 (Ley sobre Impuesto a la Renta)",
+      "lookup": "bcn-norms#type dl, bcn-norms#hasNumber 824, bcn-norms#leychileCode 6368",
+      "status": "resolved",
+      "bcn": {
+        "uri": "http://datos.bcn.cl/recurso/cl/dl/ministerio-de-hacienda/1974-12-31/824",
+        "title": "APRUEBA TEXTO QUE INDICA DE LA LEY SOBRE IMPUESTO A LA RENTA",
+        "type": "Decreto Ley",
+        "leychile_code": 6368,
+        "number": "824",
+        "publish_date": "1974-12-31",
+        "promulgation_date": "1974-12-27",
+        "versions": 85,
+        "first_version_date": "1974-12-31",
+        "latest_version_date": "2016-01-01",
+        "latest_version_uri": "http://datos.bcn.cl/recurso/cl/dl/ministerio-de-hacienda/1974-12-31/824/es@2016-01-01",
+        "in_force_at": {
+          "as_of": "2026-11-11",
+          "version_date": "2016-01-01",
+          "version_uri": "http://datos.bcn.cl/recurso/cl/dl/ministerio-de-hacienda/1974-12-31/824/es@2016-01-01"
+        }
+      },
+      "concept_count": 4200,
+      "forms": [
+        {
+          "form": "Ley sobre Impuesto a la Renta",
+          "count": 3598
+        },
+        {
+          "form": "LIR",
+          "count": 2984
+        },
+        {
+          "form": "LEY SOBRE IMPUESTO A LA RENTA",
+          "count": 538
+        },
+        {
+          "form": "Ley de la Renta",
+          "count": 376
+        },
+        {
+          "form": "Decreto Ley N° 824",
+          "count": 172
+        },
+        {
+          "form": "D.L. N° 824",
+          "count": 150
+        },
+        {
+          "form": "D.L. 824",
+          "count": 113
+        },
+        {
+          "form": "D.L N° 824",
+          "count": 100
+        },
+        {
+          "form": "ley sobre Impuesto a la Renta",
+          "count": 80
+        },
+        {
+          "form": "D.L. N°824",
+          "count": 37
+        },
+        {
+          "form": "D.L N°824",
+          "count": 33
+        },
+        {
+          "form": "Ley Sobre Impuesto a la Renta",
+          "count": 31
+        },
+        {
+          "form": "D.L 824",
+          "count": 22
+        },
+        {
+          "form": "Decreto Ley Nº 824",
+          "count": 22
+        },
+        {
+          "form": "Decreto Ley N°824",
+          "count": 21
+        },
+        {
+          "form": "Ley sobre Impuestos a la Renta",
+          "count": 20
+        },
+        {
+          "form": "Ley sobre impuesto a la Renta",
+          "count": 20
+        },
+        {
+          "form": "decreto ley N° 824",
+          "count": 20
+        },
+        {
+          "form": "D.L Nº 824",
+          "count": 19
+        },
+        {
+          "form": "ley sobre impuesto a la renta",
+          "count": 18
+        },
+        {
+          "form": "D.L. Nº 824",
+          "count": 16
+        },
+        {
+          "form": "ley de la renta",
+          "count": 14
+        },
+        {
+          "form": "LEY DE LA RENTA",
+          "count": 12
+        },
+        {
+          "form": "L.I.R",
+          "count": 9
+        },
+        {
+          "form": "decreto ley Nº 824",
+          "count": 8
+        },
+        {
+          "form": "Decreto Ley 824",
+          "count": 6
+        },
+        {
+          "form": "Ley sobre Impuesto a la renta",
+          "count": 6
+        },
+        {
+          "form": "decreto ley 824",
+          "count": 5
+        },
+        {
+          "form": "DL N° 824",
+          "count": 4
+        },
+        {
+          "form": "D. L. N° 824",
+          "count": 3
+        },
+        {
+          "form": "DECRETO LEY N° 824",
+          "count": 3
+        },
+        {
+          "form": "DL 824",
+          "count": 3
+        },
+        {
+          "form": "Ley sobre impuesto a la renta",
+          "count": 3
+        },
+        {
+          "form": "DL N°824",
+          "count": 2
+        },
+        {
+          "form": "LIR.",
+          "count": 2
+        },
+        {
+          "form": "Ley De La Renta",
+          "count": 2
+        },
+        {
+          "form": "Ley de La Renta",
+          "count": 2
+        },
+        {
+          "form": "Ley de la renta",
+          "count": 2
+        },
+        {
+          "form": "ley sobre impuesto a la Renta",
+          "count": 2
+        },
+        {
+          "form": "D.L.N° 824",
+          "count": 1
+        },
+        {
+          "form": "ley Sobre Impuesto a la Renta",
+          "count": 1
+        },
+        {
+          "form": "ley de la Renta",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "dl-825",
+      "label": "Decreto Ley 825 (Ley sobre Impuesto a las Ventas y Servicios)",
+      "lookup": "bcn-norms#type dl, bcn-norms#hasNumber 825, bcn-norms#leychileCode 6369",
+      "status": "resolved",
+      "bcn": {
+        "uri": "http://datos.bcn.cl/recurso/cl/dl/ministerio-de-hacienda/1974-12-31/825",
+        "title": "LEY SOBRE IMPUESTO A LAS VENTAS Y SERVICIOS",
+        "type": "Decreto Ley",
+        "leychile_code": 6369,
+        "number": "825",
+        "publish_date": "1974-12-31",
+        "promulgation_date": "1974-12-27",
+        "versions": 56,
+        "first_version_date": "1974-12-31",
+        "latest_version_date": "2011-11-02",
+        "latest_version_uri": "http://datos.bcn.cl/recurso/cl/dl/ministerio-de-hacienda/1974-12-31/825/es@2011-11-02",
+        "in_force_at": {
+          "as_of": "2026-11-11",
+          "version_date": "2011-11-02",
+          "version_uri": "http://datos.bcn.cl/recurso/cl/dl/ministerio-de-hacienda/1974-12-31/825/es@2011-11-02"
+        }
+      },
+      "concept_count": 2230,
+      "forms": [
+        {
+          "form": "Ley sobre Impuesto a las Ventas y Servicios",
+          "count": 1632
+        },
+        {
+          "form": "D.L. N° 825",
+          "count": 763
+        },
+        {
+          "form": "Decreto Ley N° 825",
+          "count": 389
+        },
+        {
+          "form": "D.L N° 825",
+          "count": 239
+        },
+        {
+          "form": "D.L. 825",
+          "count": 121
+        },
+        {
+          "form": "D.L. Nº 825",
+          "count": 108
+        },
+        {
+          "form": "LEY SOBRE IMPUESTO A LAS VENTAS Y SERVICIOS",
+          "count": 108
+        },
+        {
+          "form": "Decreto Ley N°825",
+          "count": 100
+        },
+        {
+          "form": "decreto ley N° 825",
+          "count": 91
+        },
+        {
+          "form": "D.L Nº 825",
+          "count": 74
+        },
+        {
+          "form": "Ley de IVA",
+          "count": 53
+        },
+        {
+          "form": "DECRETO LEY N° 825",
+          "count": 49
+        },
+        {
+          "form": "Ley del IVA",
+          "count": 47
+        },
+        {
+          "form": "Ley sobre Impuestos a las Ventas y Servicios",
+          "count": 46
+        },
+        {
+          "form": "Decreto Ley Nº 825",
+          "count": 38
+        },
+        {
+          "form": "Ley Sobre Impuesto a las Ventas y Servicios",
+          "count": 38
+        },
+        {
+          "form": "D.L. N°825",
+          "count": 33
+        },
+        {
+          "form": "DL 825",
+          "count": 28
+        },
+        {
+          "form": "DL N° 825",
+          "count": 28
+        },
+        {
+          "form": "D. L. N° 825",
+          "count": 27
+        },
+        {
+          "form": "ley sobre Impuesto a las Ventas y Servicios",
+          "count": 21
+        },
+        {
+          "form": "D.L N°825",
+          "count": 20
+        },
+        {
+          "form": "decreto ley 825",
+          "count": 19
+        },
+        {
+          "form": "D. L. Nº 825",
+          "count": 17
+        },
+        {
+          "form": "decreto ley Nº 825",
+          "count": 15
+        },
+        {
+          "form": "Decreto Ley 825",
+          "count": 14
+        },
+        {
+          "form": "D.L 825",
+          "count": 12
+        },
+        {
+          "form": "Ley sobre impuesto a las Ventas y Servicios",
+          "count": 11
+        },
+        {
+          "form": "Ley sobre Impuesto a las ventas y Servicios",
+          "count": 10
+        },
+        {
+          "form": "DECRETO LEY N°825",
+          "count": 9
+        },
+        {
+          "form": "Ley Sobre Impuestos a las Ventas y Servicios",
+          "count": 7
+        },
+        {
+          "form": "D.L.825",
+          "count": 5
+        },
+        {
+          "form": "DL N°825",
+          "count": 5
+        },
+        {
+          "form": "ley del IVA",
+          "count": 5
+        },
+        {
+          "form": "ley sobre impuesto a las ventas y servicios",
+          "count": 5
+        },
+        {
+          "form": "D. L. 825",
+          "count": 4
+        },
+        {
+          "form": "decreto Ley N° 825",
+          "count": 4
+        },
+        {
+          "form": "LEY SOBRE IMPUESTOS A LAS VENTAS Y SERVICIOS",
+          "count": 3
+        },
+        {
+          "form": "LEY DE IVA",
+          "count": 2
+        },
+        {
+          "form": "Ley sobre Impuesto a las Ventas y servicios",
+          "count": 2
+        },
+        {
+          "form": "ley de IVA",
+          "count": 2
+        },
+        {
+          "form": "D.L n° 825",
+          "count": 1
+        },
+        {
+          "form": "D.L. N 825",
+          "count": 1
+        },
+        {
+          "form": "D.L. No 825",
+          "count": 1
+        },
+        {
+          "form": "D.L.N° 825",
+          "count": 1
+        },
+        {
+          "form": "D.L.N°825",
+          "count": 1
+        },
+        {
+          "form": "D.LN°825",
+          "count": 1
+        },
+        {
+          "form": "DECRETO LEY Nº 825",
+          "count": 1
+        },
+        {
+          "form": "DL Nº 825",
+          "count": 1
+        },
+        {
+          "form": "Decreto Ley N 825",
+          "count": 1
+        },
+        {
+          "form": "Decreto ley N° 825",
+          "count": 1
+        },
+        {
+          "form": "Ley sobre Impuesto a Las Ventas y Servicios",
+          "count": 1
+        },
+        {
+          "form": "Ley sobre impuesto a las ventas y servicios",
+          "count": 1
+        },
+        {
+          "form": "decreto ley N°825",
+          "count": 1
+        },
+        {
+          "form": "decreto ley no. 825",
+          "count": 1
+        },
+        {
+          "form": "ley Sobre Impuesto a las Ventas y Servicios",
+          "count": 1
+        },
+        {
+          "form": "ley sobre Impuesto a las ventas y Servicios",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "dl-830",
+      "label": "Decreto Ley 830 (Código Tributario)",
+      "lookup": "bcn-norms#type dl, bcn-norms#hasNumber 830, bcn-norms#leychileCode 6374",
+      "status": "resolved",
+      "bcn": {
+        "uri": "http://datos.bcn.cl/recurso/cl/dl/ministerio-de-hacienda/1974-12-31/830",
+        "title": "APRUEBA TEXTO QUE SEÑALA DEL CODIGO TRIBUTARIO",
+        "type": "Decreto Ley",
+        "leychile_code": 6374,
+        "number": "830",
+        "publish_date": "1974-12-31",
+        "promulgation_date": "1974-12-27",
+        "versions": 31,
+        "first_version_date": "1975-01-01",
+        "latest_version_date": "2011-03-27",
+        "latest_version_uri": "http://datos.bcn.cl/recurso/cl/dl/ministerio-de-hacienda/1974-12-31/830/es@2011-03-27",
+        "in_force_at": {
+          "as_of": "2026-11-11",
+          "version_date": "2011-03-27",
+          "version_uri": "http://datos.bcn.cl/recurso/cl/dl/ministerio-de-hacienda/1974-12-31/830/es@2011-03-27"
+        }
+      },
+      "concept_count": 3326,
+      "forms": [
+        {
+          "form": "Código Tributario",
+          "count": 3300
+        },
+        {
+          "form": "D.L. N° 830",
+          "count": 602
+        },
+        {
+          "form": "CÓDIGO TRIBUTARIO",
+          "count": 571
+        },
+        {
+          "form": "D.L N° 830",
+          "count": 501
+        },
+        {
+          "form": "D.L. Nº 830",
+          "count": 405
+        },
+        {
+          "form": "Decreto Ley N° 830",
+          "count": 342
+        },
+        {
+          "form": "D.L Nº 830",
+          "count": 247
+        },
+        {
+          "form": "Decreto Ley N°830",
+          "count": 115
+        },
+        {
+          "form": "Decreto Ley Nº 830",
+          "count": 58
+        },
+        {
+          "form": "D.L. N°830",
+          "count": 47
+        },
+        {
+          "form": "D.L N°830",
+          "count": 37
+        },
+        {
+          "form": "CODIGO TRIBUTARIO",
+          "count": 32
+        },
+        {
+          "form": "DL Nº 830",
+          "count": 22
+        },
+        {
+          "form": "Código tributario",
+          "count": 21
+        },
+        {
+          "form": "D.L. 830",
+          "count": 13
+        },
+        {
+          "form": "DL 830",
+          "count": 10
+        },
+        {
+          "form": "D. L. N° 830",
+          "count": 9
+        },
+        {
+          "form": "D.L 830",
+          "count": 9
+        },
+        {
+          "form": "DL N° 830",
+          "count": 9
+        },
+        {
+          "form": "Decreto Ley Nº830",
+          "count": 4
+        },
+        {
+          "form": "DL N°830",
+          "count": 2
+        },
+        {
+          "form": "D.L No. 830",
+          "count": 1
+        },
+        {
+          "form": "D.L. No. 830",
+          "count": 1
+        },
+        {
+          "form": "D.L. N°. 830",
+          "count": 1
+        },
+        {
+          "form": "DL Nº830",
+          "count": 1
+        },
+        {
+          "form": "Decreto Ley 830",
+          "count": 1
+        },
+        {
+          "form": "Decreto Ley N°. 830",
+          "count": 1
+        },
+        {
+          "form": "decreto ley N° 830",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "ley-17235",
+      "label": "Ley 17.235 (Impuesto Territorial)",
+      "lookup": "bcn-norms#type ley, bcn-norms#hasNumber 17235",
+      "status": "resolved",
+      "bcn": {
+        "uri": "http://datos.bcn.cl/recurso/cl/ley/ministerio-de-hacienda/1969-12-24/17235",
+        "title": "FIJA EL TEXTO REFUNDIDO, SISTEMATIZADO Y COORDINADO DE LA LEY SOBRE IMPUESTO TERRITORIAL.",
+        "type": "Ley",
+        "leychile_code": 28849,
+        "number": "17235",
+        "publish_date": "1969-12-24",
+        "promulgation_date": "",
+        "versions": 5,
+        "first_version_date": "1969-12-24",
+        "latest_version_date": "1998-07-29",
+        "latest_version_uri": "http://datos.bcn.cl/recurso/cl/ley/ministerio-de-hacienda/1969-12-24/17235/es@1998-07-29",
+        "in_force_at": {
+          "as_of": "2026-11-11",
+          "version_date": "1998-07-29",
+          "version_uri": "http://datos.bcn.cl/recurso/cl/ley/ministerio-de-hacienda/1969-12-24/17235/es@1998-07-29"
+        }
+      },
+      "concept_count": 308,
+      "forms": [
+        {
+          "form": "Ley N° 17.235",
+          "count": 255
+        },
+        {
+          "form": "LEY N° 17.235",
+          "count": 84
+        },
+        {
+          "form": "ley 17.235",
+          "count": 59
+        },
+        {
+          "form": "Ley N°17.235",
+          "count": 28
+        },
+        {
+          "form": "ley N° 17.235",
+          "count": 15
+        },
+        {
+          "form": "Ley 17.235",
+          "count": 14
+        },
+        {
+          "form": "Ley Nº 17.235",
+          "count": 14
+        },
+        {
+          "form": "ley Nº 17.235",
+          "count": 7
+        },
+        {
+          "form": "LEY N°17.235",
+          "count": 1
+        },
+        {
+          "form": "Ley N 17.235",
+          "count": 1
+        },
+        {
+          "form": "Ley Nº17.235",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "ley-18392",
+      "label": "Ley 18.392 (franquicia tributaria de Magallanes)",
+      "lookup": "bcn-norms#type ley, bcn-norms#hasNumber 18392",
+      "status": "resolved",
+      "bcn": {
+        "uri": "http://datos.bcn.cl/recurso/cl/ley/ministerio-de-hacienda/1985-01-14/18392",
+        "title": "ESTABLECE UN REGIMEN PREFERENCIAL ADUANERO Y TRIBUTARIO PARA EL TERRITORIO DE LA XII REGION DE MAGALLANES Y DE LA ANTARTICA CHILENA, POR UN PLAZO DE 25 AÑOS",
+        "type": "Ley",
+        "leychile_code": 29804,
+        "number": "18392",
+        "publish_date": "1985-01-14",
+        "promulgation_date": "1985-01-10",
+        "versions": 4,
+        "first_version_date": "1985-01-14",
+        "latest_version_date": "1999-04-14",
+        "latest_version_uri": "http://datos.bcn.cl/recurso/cl/ley/ministerio-de-hacienda/1985-01-14/18392/es@1999-04-14",
+        "in_force_at": {
+          "as_of": "2026-11-11",
+          "version_date": "1999-04-14",
+          "version_uri": "http://datos.bcn.cl/recurso/cl/ley/ministerio-de-hacienda/1985-01-14/18392/es@1999-04-14"
+        }
+      },
+      "concept_count": 49,
+      "forms": [
+        {
+          "form": "Ley N° 18.392",
+          "count": 45
+        },
+        {
+          "form": "LEY N° 18.392",
+          "count": 23
+        },
+        {
+          "form": "Ley 18.392",
+          "count": 11
+        },
+        {
+          "form": "ley N° 18.392",
+          "count": 4
+        },
+        {
+          "form": "Ley Nº 18.392",
+          "count": 2
+        },
+        {
+          "form": "ley 18.392",
+          "count": 2
+        },
+        {
+          "form": "LEY 18.392",
+          "count": 1
+        },
+        {
+          "form": "Ley 18392",
+          "count": 1
+        },
+        {
+          "form": "Ley N°18.392",
+          "count": 1
+        },
+        {
+          "form": "ley N°18.392",
+          "count": 1
+        },
+        {
+          "form": "ley Nº 18.392",
+          "count": 1
+        },
+        {
+          "form": "ley no. 18.392",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "ley-19606",
+      "label": "Ley 19.606 (incentivos a Aysén y Magallanes)",
+      "lookup": "bcn-norms#type ley, bcn-norms#hasNumber 19606",
+      "status": "resolved",
+      "bcn": {
+        "uri": "http://datos.bcn.cl/recurso/cl/ley/ministerio-del-interior_subsecretaria-del-interior/1999-04-14/19606",
+        "title": "ESTABLECE INCENTIVOS PARA EL DESARROLLO ECONOMICO DE LAS REGIONES DE AYSEN Y DE MAGALLANES, Y DE LA PROVINCIA DE PALENA",
+        "type": "Ley",
+        "leychile_code": 134828,
+        "number": "19606",
+        "publish_date": "1999-04-14",
+        "promulgation_date": "1999-03-30",
+        "versions": 3,
+        "first_version_date": "1999-04-14",
+        "latest_version_date": "2008-12-31",
+        "latest_version_uri": "http://datos.bcn.cl/recurso/cl/ley/ministerio-del-interior_subsecretaria-del-interior/1999-04-14/19606/es@2008-12-31",
+        "in_force_at": {
+          "as_of": "2026-11-11",
+          "version_date": "2008-12-31",
+          "version_uri": "http://datos.bcn.cl/recurso/cl/ley/ministerio-del-interior_subsecretaria-del-interior/1999-04-14/19606/es@2008-12-31"
+        }
+      },
+      "concept_count": 41,
+      "forms": [
+        {
+          "form": "Ley N° 19.606",
+          "count": 36
+        },
+        {
+          "form": "LEY N° 19.606",
+          "count": 24
+        },
+        {
+          "form": "Ley N°19.606",
+          "count": 12
+        },
+        {
+          "form": "Ley 19.606",
+          "count": 3
+        },
+        {
+          "form": "Ley Nº 19.606",
+          "count": 3
+        },
+        {
+          "form": "LEY 19.606",
+          "count": 1
+        },
+        {
+          "form": "Ley Nº19.606",
+          "count": 1
+        },
+        {
+          "form": "ley 19.606",
+          "count": 1
+        },
+        {
+          "form": "ley N° 19.606",
+          "count": 1
+        },
+        {
+          "form": "ley Nº 19.606",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "ley-20780",
+      "label": "Ley 20.780 (reforma tributaria de 2014)",
+      "lookup": "bcn-norms#type ley, bcn-norms#hasNumber 20780",
+      "status": "resolved",
+      "bcn": {
+        "uri": "http://datos.bcn.cl/recurso/cl/ley/ministerio-de-hacienda/2014-09-29/20780",
+        "title": "REFORMA TRIBUTARIA QUE MODIFICA EL SISTEMA DE TRIBUTACIÓN DE LA RENTA E INTRODUCE DIVERSOS AJUSTES EN EL SISTEMA TRIBUTARIO",
+        "type": "Ley",
+        "leychile_code": 1067194,
+        "number": "20780",
+        "publish_date": "2014-09-29",
+        "promulgation_date": "2014-09-26",
+        "versions": 1,
+        "first_version_date": "2014-09-29",
+        "latest_version_date": "2014-09-29",
+        "latest_version_uri": "http://datos.bcn.cl/recurso/cl/ley/ministerio-de-hacienda/2014-09-29/20780/es@2014-09-29",
+        "in_force_at": {
+          "as_of": "2026-11-11",
+          "version_date": "2014-09-29",
+          "version_uri": "http://datos.bcn.cl/recurso/cl/ley/ministerio-de-hacienda/2014-09-29/20780/es@2014-09-29"
+        }
+      },
+      "concept_count": 659,
+      "forms": [
+        {
+          "form": "Ley N° 20.780",
+          "count": 588
+        },
+        {
+          "form": "LEY N° 20.780",
+          "count": 230
+        },
+        {
+          "form": "Ley N°20.780",
+          "count": 114
+        },
+        {
+          "form": "Ley 20.780",
+          "count": 64
+        },
+        {
+          "form": "ley N° 20.780",
+          "count": 30
+        },
+        {
+          "form": "LEY N°20.780",
+          "count": 19
+        },
+        {
+          "form": "Ley Nº 20.780",
+          "count": 12
+        },
+        {
+          "form": "ley 20.780",
+          "count": 8
+        },
+        {
+          "form": "LEY 20.780",
+          "count": 7
+        },
+        {
+          "form": "LEY Nº 20.780",
+          "count": 3
+        },
+        {
+          "form": "Ley N° 20780",
+          "count": 3
+        },
+        {
+          "form": "LEY N° 20780",
+          "count": 2
+        },
+        {
+          "form": "ley Nº 20.780",
+          "count": 2
+        },
+        {
+          "form": "LEY 20780",
+          "count": 1
+        },
+        {
+          "form": "Ley No 20.780",
+          "count": 1
+        },
+        {
+          "form": "Ley Nº20.780",
+          "count": 1
+        },
+        {
+          "form": "LeyN°20.780",
+          "count": 1
+        },
+        {
+          "form": "ley N°20.780",
+          "count": 1
+        },
+        {
+          "form": "ley Nº20.780",
+          "count": 1
+        },
+        {
+          "form": "ley n° 20.780",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "ley-21210",
+      "label": "Ley 21.210 (modernización tributaria de 2020)",
+      "lookup": "bcn-norms#type ley, bcn-norms#hasNumber 21210",
+      "status": "resolved",
+      "bcn": {
+        "uri": "http://datos.bcn.cl/recurso/cl/ley/ministerio-de-hacienda/2020-02-24/21210",
+        "title": "MODERNIZA LA LEGISLACIÓN TRIBUTARIA",
+        "type": "Ley",
+        "leychile_code": 1142667,
+        "number": "21210",
+        "publish_date": "2020-02-24",
+        "promulgation_date": "2020-02-13",
+        "versions": 1,
+        "first_version_date": "2020-02-24",
+        "latest_version_date": "2020-02-24",
+        "latest_version_uri": "http://datos.bcn.cl/recurso/cl/ley/ministerio-de-hacienda/2020-02-24/21210/es@2020-02-24",
+        "in_force_at": {
+          "as_of": "2026-11-11",
+          "version_date": "2020-02-24",
+          "version_uri": "http://datos.bcn.cl/recurso/cl/ley/ministerio-de-hacienda/2020-02-24/21210/es@2020-02-24"
+        }
+      },
+      "concept_count": 765,
+      "forms": [
+        {
+          "form": "Ley N° 21.210",
+          "count": 707
+        },
+        {
+          "form": "Ley Nº 21.210",
+          "count": 66
+        },
+        {
+          "form": "LEY N° 21.210",
+          "count": 54
+        },
+        {
+          "form": "Ley N°21.210",
+          "count": 47
+        },
+        {
+          "form": "Ley 21.210",
+          "count": 28
+        },
+        {
+          "form": "ley N° 21.210",
+          "count": 11
+        },
+        {
+          "form": "LEY 21.210",
+          "count": 6
+        },
+        {
+          "form": "Ley Nº21.210",
+          "count": 4
+        },
+        {
+          "form": "ley 21.210",
+          "count": 4
+        },
+        {
+          "form": "LEY N°21.210",
+          "count": 3
+        },
+        {
+          "form": "LEY Nº 21.210",
+          "count": 2
+        },
+        {
+          "form": "ley N°21.210",
+          "count": 2
+        },
+        {
+          "form": "Ley N° 21210",
+          "count": 1
+        },
+        {
+          "form": "LeyN° 21.210",
+          "count": 1
+        },
+        {
+          "form": "ley Nº 21.210",
+          "count": 1
+        }
+      ]
+    }
+  ]
+}

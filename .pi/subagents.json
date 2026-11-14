@@ -1,0 +1,32 @@
+{
+  "model_profiles": {
+    "gentle-ai-explore": {
+      "model": "opencode-go/longcat-2.5-free",
+      "effort": "low"
+    },
+    "gentle-ai-verify": {
+      "model": "opencode-go/deepseek-v4.1-flash",
+      "effort": "high"
+    },
+    "gentle-ai-worker": {
+      "model": "opencode-go/deepseek-v4.1-flash",
+      "effort": "high"
+    },
+    "review-risk": {
+      "model": "opencode-go/gpt-6-luna",
+      "effort": "high"
+    },
+    "review-readability": {
+      "model": "opencode-go/gpt-6-luna",
+      "effort": "high"
+    },
+    "review-resilience": {
+      "model": "opencode-go/glm-5.3-flash",
+      "effort": "high"
+    },
+    "review-reliability": {
+      "model": "opencode-go/glm-5.3-flash",
+      "effort": "high"
+    }
+  }
+}
