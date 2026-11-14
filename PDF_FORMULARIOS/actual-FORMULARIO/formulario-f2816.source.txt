@@ -1,0 +1,6 @@
+source: formulario-f2816.pdf
+url: https://www.sii.cl/formularios/imagen/2816.pdf
+at: actual
+label: Solicitud de Certificado de Avalúo Fiscal.
+page: https://www.sii.cl/ayudas/formularios/3094-3101.html
+retrieved: 2026-11-14

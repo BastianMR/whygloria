@@ -1,0 +1,6 @@
+source: formulario-f3230.pdf
+url: https://www.sii.cl/formularios/imagen/3230.pdf
+at: actual
+label: Timbraje Documentos.
+page: https://www.sii.cl/ayudas/formularios/3094-3100.html
+retrieved: 2026-11-14

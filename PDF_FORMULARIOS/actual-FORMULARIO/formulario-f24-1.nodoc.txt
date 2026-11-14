@@ -1,0 +1,6 @@
+number: 24-1
+row: Declaración y Pago de Impuestos de Timbres y Estampilla
+page: https://www.sii.cl/ayudas/formularios/3094-3096.html
+classification: Giro, Cobro y Pago Impuesto
+reason: the row links no document
+retrieved: 2026-11-14

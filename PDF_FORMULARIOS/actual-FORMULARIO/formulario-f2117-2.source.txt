@@ -1,0 +1,6 @@
+source: formulario-f2117-2.pdf
+url: https://www.sii.cl/formularios/imagen/2117_2.pdf
+at: actual
+label: Solicitud de Comprador y Vendedor para Diferir el IVA en la Primera Venta en el País de Vehículos de Trasporte de Pasajeros.
+page: https://www.sii.cl/ayudas/formularios/3094-3098.html
+retrieved: 2026-11-14

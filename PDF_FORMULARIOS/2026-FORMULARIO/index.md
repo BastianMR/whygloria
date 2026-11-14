@@ -1,5 +1,6 @@
 # 2026-FORMULARIO
 
+* [formulario-f22-preliminar.pdf](./formulario-f22-preliminar.pdf)
 * [formulario-dj1811.pdf](./formulario-dj1811.pdf)
 * [formulario-dj1811-instrucciones.pdf](./formulario-dj1811-instrucciones.pdf)
 * [formulario-dj1812.pdf](./formulario-dj1812.pdf)
@@ -292,3 +293,4 @@
 * [formulario-dj1963.source.txt](./formulario-dj1963.source.txt)
 * [formulario-dj1964-instrucciones.source.txt](./formulario-dj1964-instrucciones.source.txt)
 * [formulario-dj1964.source.txt](./formulario-dj1964.source.txt)
+* [formulario-f22-preliminar.source.txt](./formulario-f22-preliminar.source.txt)

@@ -1,0 +1,6 @@
+source: formulario-f4415_pj.pdf
+url: https://www.sii.cl/formularios/imagen/F4415_PJ.pdf
+at: actual
+label: Inscripción al Rol Único Tributario y/o Declaración de Inicio de Actividades. Personas Jurídicas.
+page: https://www.sii.cl/ayudas/formularios/3094-3100.html
+retrieved: 2026-11-14

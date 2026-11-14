@@ -1,0 +1,5 @@
+number: 3463
+row: Certificado de Residencia en Chile para efectos de la aplicación de convenio para evitar la doble tributación.
+page: https://www.sii.cl/ayudas/formularios/3094-3103.html
+reason: the row links a page or application, not a document
+retrieved: 2026-11-14

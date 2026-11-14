@@ -1,0 +1,6 @@
+source: formulario-fnc38.pdf
+url: https://www.sii.cl/formularios/imagen/FNC38.pdf
+at: actual
+label: Guía de Traslado de Productos Agrícolas
+page: https://www.sii.cl/ayudas/formularios/3094-3099.html
+retrieved: 2026-11-14

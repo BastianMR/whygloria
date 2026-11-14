@@ -1,0 +1,6 @@
+source: formulario-f2808.pdf
+url: https://www.sii.cl/formularios/imagen/F2808.pdf
+at: actual
+label: Solicitud para eximirse de la sobretasa a beneficio fiscal del 0.275% anual a las contribuciones de bienes raíces
+page: https://www.sii.cl/ayudas/formularios/3094-3101.html
+retrieved: 2026-11-14

@@ -1,0 +1,6 @@
+source: formulario-f3247.pdf
+url: https://www.sii.cl/formularios/imagen/F3247.pdf
+at: actual
+label: Aviso de Incorporación al Régimen de Contabilidad Agrícola Simplificada en el caso de contribuyentes que recién inician actividades agrícolas.
+page: https://www.sii.cl/ayudas/formularios/3094-3097.html
+retrieved: 2026-11-14

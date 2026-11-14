@@ -1,0 +1,6 @@
+source: formulario-f2803b.pdf
+url: https://www.sii.cl/formularios/imagen/F2803b.pdf
+at: actual
+label: Declaración Anexa - Cálculo del Avalúo Fiscal Considerado
+page: https://www.sii.cl/ayudas/formularios/3094-3101.html
+retrieved: 2026-11-14

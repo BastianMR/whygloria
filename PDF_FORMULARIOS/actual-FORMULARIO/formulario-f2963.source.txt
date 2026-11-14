@@ -1,0 +1,6 @@
+source: formulario-f2963.pdf
+url: https://www.sii.cl/formularios/imagen/F2963.pdf
+at: actual
+label: Declaración Jurada de Mejoras de Bienes Raíces, Ley N° 20.780
+page: https://www.sii.cl/ayudas/formularios/3094-3101.html
+retrieved: 2026-11-14

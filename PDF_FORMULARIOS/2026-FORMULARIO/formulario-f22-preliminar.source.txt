@@ -1,0 +1,7 @@
+source: formulario-f22-preliminar.pdf
+url: https://www.sii.cl/ayudas/formularios/f22_at2026.pdf
+at: 2026
+label: Formulario 22 (2026 preliminar, solo muestra, no válido para declarar):
+page: https://www.sii.cl/ayudas/formularios/3094-form22-3097.html
+retrieved: 2026-11-14
+caveat: Formulario 22 (2026 preliminar, solo muestra, no válido para declarar):

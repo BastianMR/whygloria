@@ -1,0 +1,6 @@
+source: formulario-f3259.pdf
+url: https://www.sii.cl/formularios/imagen/F3259.pdf
+at: actual
+label: Informe Mensual Retenedores de IVA en el Ganado
+page: https://www.sii.cl/ayudas/formularios/3094-3099.html
+retrieved: 2026-11-14

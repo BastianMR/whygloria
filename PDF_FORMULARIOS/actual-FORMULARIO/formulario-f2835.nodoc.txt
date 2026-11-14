@@ -1,0 +1,6 @@
+number: 2835
+row: Reconsideración Administrativa
+page: https://www.sii.cl/ayudas/formularios/3094-3101.html
+classification: Avaluaciones
+reason: the row links a page or application, not a document
+retrieved: 2026-11-14

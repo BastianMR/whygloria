@@ -1,0 +1,6 @@
+source: formulario-f3238.pdf
+url: https://www.sii.cl/formularios/imagen/F3238.pdf
+at: actual
+label: Aviso - Informe Pérdida de Documentos
+page: https://www.sii.cl/ayudas/formularios/3094-3098.html
+retrieved: 2026-11-14

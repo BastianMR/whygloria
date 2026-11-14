@@ -1,0 +1,6 @@
+source: formulario-f3254-1.pdf
+url: https://www.sii.cl/formularios/imagen/F3254.1.pdf
+at: actual
+label: Informe Mensual Adquisición de Arroz (Anexo)
+page: https://www.sii.cl/ayudas/formularios/3094-3099.html
+retrieved: 2026-11-14

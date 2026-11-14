@@ -1,0 +1,6 @@
+source: formulario-f3225.pdf
+url: https://www.sii.cl/formularios/imagen/3225.pdf
+at: actual
+label: Declaración Jurada de Cosecha de Uvas, Vinos, Chicha y Sidra.
+page: https://www.sii.cl/ayudas/formularios/3094-3099.html
+retrieved: 2026-11-14

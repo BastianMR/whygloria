@@ -1,0 +1,5 @@
+number: 3462
+row: Declaración Jurada para efectos de solicitar certificado de residencia en Chile o situación tributaria.
+page: https://www.sii.cl/ayudas/formularios/3094-3103.html
+reason: the row links a page or application, not a document
+retrieved: 2026-11-14

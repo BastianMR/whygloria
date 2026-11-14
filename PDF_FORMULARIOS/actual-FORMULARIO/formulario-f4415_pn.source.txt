@@ -1,0 +1,6 @@
+source: formulario-f4415_pn.pdf
+url: https://www.sii.cl/formularios/imagen/F4415_PN.pdf
+at: actual
+label: Declaración de Inicio de Actividades. Personas Naturales.
+page: https://www.sii.cl/ayudas/formularios/3094-3100.html
+retrieved: 2026-11-14

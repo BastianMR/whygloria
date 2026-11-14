@@ -1,0 +1,6 @@
+source: formulario-f4423.pdf
+url: https://www.sii.cl/formularios/imagen/F4423.pdf
+at: actual
+label: Declaración y Pago de Impuesto a las Herencias Intestadas. Formulario para ser presentado en el Registro Civil y el Servicio de Impuestos Internos.
+page: https://www.sii.cl/ayudas/formularios/3094-3102.html
+retrieved: 2026-11-14

@@ -1,0 +1,6 @@
+source: formulario-f3700.pdf
+url: https://www.sii.cl/formularios/imagen/F3700.pdf
+at: actual
+label: Solicitud de Inscripción en el Registro Voluntario de Instituciones Financieras e Internacionales o Actualización de Información
+page: https://www.sii.cl/ayudas/formularios/3094-3098.html
+retrieved: 2026-11-14

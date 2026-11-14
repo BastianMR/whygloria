@@ -1,0 +1,6 @@
+source: formulario-f4430.pdf
+url: https://www.sii.cl/formularios/imagen/F4430.pdf
+at: actual
+label: Solicitud de Prórroga o Excepción de Factura Electrónica
+page: https://www.sii.cl/ayudas/formularios/3094-3100.html
+retrieved: 2026-11-14

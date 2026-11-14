@@ -1,0 +1,6 @@
+source: formulario-fnc92.pdf
+url: https://www.sii.cl/formularios/imagen/FNC92.pdf
+at: actual
+label: Planilla sobre Sistema de Contabilidad Agrícola Simplificada establecida por el D.S. N° 344, de 2004, del Ministerio de Hacienda la cual no requiere ser timbrada por el SII
+page: https://www.sii.cl/ayudas/formularios/3094-3097.html
+retrieved: 2026-11-14

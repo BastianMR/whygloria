@@ -1,0 +1,4 @@
+row: S/N
+page: https://www.sii.cl/ayudas/formularios/3094-3099.html
+reason: the row prints no number, so the document has no identity
+retrieved: 2026-11-14

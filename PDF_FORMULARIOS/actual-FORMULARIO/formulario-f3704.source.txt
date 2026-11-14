@@ -1,0 +1,6 @@
+source: formulario-f3704.pdf
+url: https://www.sii.cl/formularios/imagen/F3704.pdf
+at: actual
+label: Reclamo
+page: https://www.sii.cl/ayudas/formularios/3094-3098.html
+retrieved: 2026-11-14

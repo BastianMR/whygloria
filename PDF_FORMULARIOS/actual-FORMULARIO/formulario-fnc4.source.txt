@@ -1,0 +1,6 @@
+source: formulario-fnc4.pdf
+url: https://www.sii.cl/formularios/imagen/FNC4.pdf
+at: actual
+label: Señor Propietario del Condominio Acogido a la Ley de Copropiedad Inmobiliaria
+page: https://www.sii.cl/ayudas/formularios/3094-3101.html
+retrieved: 2026-11-14

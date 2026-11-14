@@ -1,0 +1,6 @@
+source: formulario-fnc93.pdf
+url: https://www.sii.cl/formularios/imagen/FNC93.pdf
+at: actual
+label: Declaración Jurada Anual Simple que acredita gastos incurridos en el desarrollo de la actividad agrícola.
+page: https://www.sii.cl/ayudas/formularios/3094-3097.html
+retrieved: 2026-11-14

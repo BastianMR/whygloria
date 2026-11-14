@@ -1,0 +1,6 @@
+row: Declaración jurada retenciones de IVA a pequeños productores agrícolas (form.3221)
+page: https://www.sii.cl/ayudas/formularios/3094-3105.html
+form_named: 3221
+owner: https://www.sii.cl/ayudas/formularios/3094-3099.html
+reason: the row links no document
+retrieved: 2026-11-14

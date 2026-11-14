@@ -1,0 +1,6 @@
+source: formulario-f4419.pdf
+url: https://www.sii.cl/formularios/imagen/F4419.pdf
+at: actual
+label: Liquidación de Impuesto de Herencias. Este formulario debe utilizarse sólo para tramitaciones realizadas en los juzgados antes del 12 de Abril de 2004.
+page: https://www.sii.cl/ayudas/formularios/3094-3102.html
+retrieved: 2026-11-14

@@ -1,0 +1,6 @@
+source: formulario-f3210_certificado.pdf
+url: https://www.sii.cl/formularios/imagen/certificadoF3210.pdf
+at: actual
+label: Solicitud de inscripción en registro de instituciones sin fines de lucro distribuidoras y/o receptoras de alimentos cuya comercialización sea inviable
+page: https://www.sii.cl/ayudas/formularios/3094-3098.html
+retrieved: 2026-11-14

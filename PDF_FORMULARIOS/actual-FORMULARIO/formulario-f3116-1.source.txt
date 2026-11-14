@@ -1,0 +1,6 @@
+source: formulario-f3116-1.pdf
+url: https://www.sii.cl/formularios/imagen/F3116_1.pdf
+at: actual
+label: Anexo Informe Mensual Vendedores de Harina.
+page: https://www.sii.cl/ayudas/formularios/3094-3099.html
+retrieved: 2026-11-14

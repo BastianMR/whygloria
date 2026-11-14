@@ -1,0 +1,6 @@
+source: formulario-f3261.pdf
+url: https://www.sii.cl/formularios/imagen/F3261.pdf
+at: actual
+label: Informe Mensual Adquirentes de Madera.
+page: https://www.sii.cl/ayudas/formularios/3094-3099.html
+retrieved: 2026-11-14

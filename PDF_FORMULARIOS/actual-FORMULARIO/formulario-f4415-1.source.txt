@@ -1,0 +1,6 @@
+source: formulario-f4415-1.pdf
+url: https://www.sii.cl/formularios/imagen/F4415_1.pdf
+at: actual
+label: Inscripción al Rol Único tributario y/o Declaración de Inicio de Actividades para extranjeros sin residencia.
+page: https://www.sii.cl/ayudas/formularios/3094-3100.html
+retrieved: 2026-11-14

@@ -1,0 +1,6 @@
+source: formulario-f3500.pdf
+url: https://www.sii.cl/formularios/imagen/F3500.pdf
+at: actual
+label: Informe Mensual Retenedores Cambios de Sujeto. En caso de que requiera completar más hojas de las secciones 2 y 3, utilice los siguientes link: Sección 2 y Sección 3 .
+page: https://www.sii.cl/ayudas/formularios/3094-3099.html
+retrieved: 2026-11-14

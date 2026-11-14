@@ -1,0 +1,6 @@
+source: formulario-f3239-1.pdf
+url: https://www.sii.cl/formularios/imagen/F3239_1.pdf
+at: actual
+label: Modificación y Actualización de la Información de extranjeros sin residencia
+page: https://www.sii.cl/ayudas/formularios/3094-3100.html
+retrieved: 2026-11-14

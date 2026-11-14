@@ -1,0 +1,6 @@
+number: 3280
+row: Solicitud de Devolución Art.27°Bis D.L.825/74
+page: https://www.sii.cl/ayudas/formularios/3094-3099.html
+classification: IVA
+reason: the row links no document
+retrieved: 2026-11-14

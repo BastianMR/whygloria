@@ -1,0 +1,6 @@
+source: formulario-f4418.pdf
+url: https://www.sii.cl/formularios/imagen/F4418.pdf
+at: actual
+label: Solicitud de Verificación de Actividad para obtener timbraje de documentos con derecho a Crédito Fiscal de IVA.
+page: https://www.sii.cl/ayudas/formularios/3094-3100.html
+retrieved: 2026-11-14

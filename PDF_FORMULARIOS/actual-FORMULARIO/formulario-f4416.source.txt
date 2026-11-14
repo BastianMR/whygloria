@@ -1,0 +1,6 @@
+source: formulario-f4416.pdf
+url: https://www.sii.cl/formularios/imagen/F4416.pdf
+at: actual
+label: Inscripción de Socios Representantes y Sucursales.
+page: https://www.sii.cl/ayudas/formularios/3094-3100.html
+retrieved: 2026-11-14

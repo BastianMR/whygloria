@@ -1,0 +1,6 @@
+number: 3292
+row: Informe Devolución de Anticipos por Compras de Harina no Imputados.
+page: https://www.sii.cl/ayudas/formularios/3094-3099.html
+classification: IVA
+reason: the row links no document
+retrieved: 2026-11-14

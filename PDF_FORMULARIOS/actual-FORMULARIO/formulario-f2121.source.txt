@@ -1,0 +1,6 @@
+source: formulario-f2121.pdf
+url: https://www.sii.cl/formularios/imagen/2121.pdf
+at: actual
+label: Comunica Término de Giro y Solicita Certificado.
+page: https://www.sii.cl/ayudas/formularios/3094-3100.html
+retrieved: 2026-11-14

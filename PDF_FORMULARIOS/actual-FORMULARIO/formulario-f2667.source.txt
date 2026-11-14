@@ -1,0 +1,6 @@
+source: formulario-f2667.pdf
+url: https://www.sii.cl/formularios/imagen/F2667.pdf
+at: actual
+label: Solicitud de Condonación de Intereses y Multas
+page: https://www.sii.cl/ayudas/formularios/3094-3098.html
+retrieved: 2026-11-14

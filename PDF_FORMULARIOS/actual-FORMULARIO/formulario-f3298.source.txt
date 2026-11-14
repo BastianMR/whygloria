@@ -1,0 +1,6 @@
+source: formulario-f3298.pdf
+url: https://www.sii.cl/formularios/imagen/F3298_1.pdf
+at: actual
+label: Formulario 3298 Solicitud Devolución de IVA Art. 4 Ley N° 21.850
+page: https://www.sii.cl/ayudas/formularios/3094-3099.html
+retrieved: 2026-11-14

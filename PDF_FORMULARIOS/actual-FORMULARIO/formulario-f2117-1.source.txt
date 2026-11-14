@@ -1,0 +1,6 @@
+source: formulario-f2117-1.pdf
+url: https://www.sii.cl/formularios/imagen/2117_1.pdf
+at: actual
+label: Solicitud de Autorización a vendedores de Vehículos de Trasporte, para Vender con Modalidad de IVA Diferido.
+page: https://www.sii.cl/ayudas/formularios/3094-3098.html
+retrieved: 2026-11-14

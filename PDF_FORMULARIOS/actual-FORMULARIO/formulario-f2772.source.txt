@@ -1,0 +1,6 @@
+source: formulario-f2772.pdf
+url: https://www.sii.cl/formularios/imagen/F2772.pdf
+at: actual
+label: El empleo de este sistema mecanizado ha sido autorizado por el SII.
+page: https://www.sii.cl/ayudas/formularios/3094-3098.html
+retrieved: 2026-11-14

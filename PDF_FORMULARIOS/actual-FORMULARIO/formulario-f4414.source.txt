@@ -1,0 +1,6 @@
+source: formulario-f4414.pdf
+url: https://www.sii.cl/formularios/imagen/4414.pdf
+at: actual
+label: Declaración Jurada para Inscripción en el Registro de Sociedades Anónimas acogidas al artículo 41D de la Ley sobre Impuesto a la Renta.
+page: https://www.sii.cl/ayudas/formularios/3094-3100.html
+retrieved: 2026-11-14
