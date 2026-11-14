@@ -393,7 +393,7 @@ def mirror_pdf(path: Path, root: Path) -> Path | None:
     else:
         bases = [root / f"PDF_{kind}" / folder, root / "SIN_PROCESAR" / folder]
     extensions = (".html",) if html_branch else (".pdf",)
-    suffix = path.stem.split("_")[-1]
+    suffix = path.stem.split("_", 2)[-1] if kind == "FORMULARIOS" else path.stem.split("_")[-1]
     # A *Suplemento Tributario* was published inside the circular `.zip` as a PDF or
     # a Word file, so its published source carries that suffix instead.
     suplemento = sii_pdfs.suplemento_number(suffix) is not None
@@ -436,6 +436,9 @@ def extract_oficio_fecha(body: str, number: int | None, year: str = "") -> str:
 def extract_metadata(
     body: str, kind: str, year: str = "", number: int | None = None
 ) -> dict:
+    # The plain-form catalogue has no year (its folder is `actual-FORMULARIO`), and a
+    # date window is a year thing: without one, a date is still a date.
+    year = str(year) if str(year).isdigit() else ""
     return {
         "materia": "" if kind == "OFICIO" else extract_materia(body),
         "ref_legal": extract_ref_legal(body),

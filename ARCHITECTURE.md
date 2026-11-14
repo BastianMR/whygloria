@@ -9,9 +9,9 @@ tags: []
 
 WhyGloria mirrors the [Servicio de Impuestos Internos](https://www.sii.cl) (SII)
 circulares and resoluciones from 2013 onward, the oficios from 2013 onward, and the
-declaraciones juradas of the 2026 *año tributario*, in two parallel trees: the
-sources exactly as SII publishes them, and the same documents converted to
-markdown.
+declaraciones juradas of the 2026 *año tributario* and the plain forms (F22, F29,
+F50 and the rest of the catalogue), in two parallel trees: the sources exactly as SII
+publishes them, and the same documents converted to markdown.
 This page explains where the content comes from, why it is shaped this way, how
 to work with it, and what is still open.
 
@@ -130,8 +130,85 @@ invented date. `materia` on a layout is a gap too: the form carries no MATERIA
 cell, and the oath it prints in capitals is boilerplate, not a subject.
 
 The certificate layouts in the same table are a different document and are not
-mirrored here. The plain forms of the same site (F22, F29, F50) are not started
-either: their index has no natural year, so it needs a year decision first.
+mirrored here.
+
+The plain forms of the same site (F22, F29, F50, F129 and the rest of the
+catalogue) are the other half of the family and have the opposite index shape.
+
+### Plain forms
+
+The catalogue is **not yearly**. `https://www.sii.cl/ayudas/formularios/` is a
+shell whose menu `menu3094` builds from `js/funciones.js`; the listing is eleven
+category pages, `3094-3095.html` … `3094-3105.html`, and `3094-3104.html` is a
+real page (three notification rows, no documents) rather than a hole in the range.
+The eleven carry 122 table rows between them.
+
+A row carries its **number in the table, never in the URL** — `F29.pdf`, `3230.pdf`,
+`F3254.1.pdf`, `F3248_1.pdf`, `F4415_PN.pdf`, `F2803b.pdf` all name forms whose
+filename says nothing usable — so the index is parsed and the number read from the
+row. Three shapes share the page:
+
+| Row shape | How it is handled |
+| --- | --- |
+| a direct `href` to a PDF or `.doc` | downloaded from that URL |
+| `href="#myModal"` plus `modal(n)` (all 19 on the IVA page) | the URL is read out of the inline `url_aux` map |
+| no document at all | recorded as `<stem>.nodoc.txt`, never dropped |
+
+A plain form has no *año tributario*, so it is not given one: it lands in
+`MD_FORMULARIOS/actual-FORMULARIO/` and `PDF_FORMULARIOS/actual-FORMULARIO/` with
+`source_at: "actual"`. A form that does state a year keeps the `<AT>-FORMULARIO/`
+folder it already uses.
+
+| Piece | Value |
+| --- | --- |
+| concept | `MD_FORMULARIOS/actual-FORMULARIO/actual_FORMULARIO_formulario-f<N>.md` |
+| source | `PDF_FORMULARIOS/actual-FORMULARIO/formulario-f<N>.pdf` |
+| identity | `formulario-f<N>` |
+| OKF `type` | `SII Formulario`, the same one the declaraciones juradas use |
+| title | `Formulario N° <N>`, plus the AT or the sibling when one applies |
+| `source_url` | the exact PDF URL the row linked |
+| `source_at` | `actual` |
+
+The key is normalised, the source filename is not: a dotted number becomes a dash
+(`3113.1` → `formulario-f3113-1`), because a dot inside a concept stem collides
+with the extension split `Path.stem`, the folder indexes and `mirror_pdf` all rely
+on. The same normalisation keeps SII's own notation recognisable: `FNC 7` →
+`formulario-fnc7`, `F2963` → `formulario-f2963`, `2803 B` → `formulario-f2803b`.
+
+Two shapes need a suffix because one number is more than one document:
+
+- the row that lists extra files of the same form — `F3210.pdf` with
+  `certificadoF3210.pdf`, `F3500.pdf` with `_seccion2` and `_seccion3` — keys each
+  file, `formulario-f3210_certificado`, `formulario-f3500_seccion2`;
+- the two rows that share number 4415 are one form for a natural person and one for
+a legal person, so they key `formulario-f4415_pn` and `formulario-f4415_pj`.
+
+A document that carries **no number** gets no concept: the corpus identifies a
+document by its number, and a filename is not one (that is the whole reason the
+index is parsed). Those rows are recorded as `<stem>.sin-numero.txt` instead, with
+the row label, the page and the date. The same file records the rows with a number
+but no document as `<stem>.nodoc.txt`. Both live next to the sources, so the count
+of catalogue rows stays auditable and nobody later reads a missing concept as a
+missed document.
+
+When one document is listed by two pages, the page that listed it first owns it and
+the later row is recorded as a `nodoc` alias naming the owner page (`3230.pdf` is
+on 3100 and again on 3105).
+
+**F22 is the one form with a year, and it is a sample.** The catalogue row links a
+second-level page (`3094-form22-3097.html`), not a PDF, and that page carries one
+PDF per AT, `f22_at<AT>.pdf`. The page labels it, in its own words:
+
+> Formulario 22 (2026 preliminar, solo muestra, no válido para declarar):
+
+So it lands in `2026-FORMULARIO/` as `formulario-f22-preliminar` with
+`source_at: "2026"`, and the caveat is carried verbatim into its manifest and into
+this page. When SII publishes the valid form it lands as `formulario-f22`, and no
+reader will have mistaken the sample for it.
+
+A form is not signed and may print no MATERIA cell, so `fecha` and `materia` are
+reported gaps for most of the catalogue rather than invented values — the same
+rule the declaraciones juradas already follow.
 
 `robots.txt` is `404` on `www.sii.cl` and `www2.sii.cl`, and the site terms
 (`/pagina/copyright/terminos_generales.htm` §3) authorise reproduction only when
@@ -214,7 +291,7 @@ Frontmatter carries the tax signal, so a query does not have to read the prose:
 | `formularios` | list | SII forms and sworn statements named in the body (`F22`, `DJ1887`, …), validated by shape |
 | `regimen` | list of enum | `14A`, `14B`, `14D1`…`14D8`, `renta-presunta`, `pre-2020`, `no-aplica` |
 | `ref_legal` | list of strings | legal citations as the document writes them |
-| `source_at` | 4-digit year | the *año tributario* a formulario serves |
+| `source_at` | 4-digit year or `actual` | the *año tributario* a formulario serves, or `actual` for a plain form that has none |
 
 The vocabularies and their keyword patterns live in
 [`scripts/tax_vocab.json`](./scripts/tax_vocab.json); the extraction lives in
@@ -354,10 +431,12 @@ dropped. `GLOSSARY.md` is the only hand-maintained file in that layer.
 
 - Formularios: the AT2026 declaraciones juradas are mirrored and converted end to
   end — 73 layouts and 73 instructions in `PDF_FORMULARIOS/2026-FORMULARIO/` and the
-  same 146 concepts in `MD_FORMULARIOS/2026-FORMULARIO/`. The plain forms (F22, F29,
-  F50) are not started: their index is ten category pages with no natural year, so
-  the year a row belongs to is a decision, not a parsing problem. Earlier ATs are
-  not started either; `FORMULARIO_FIRST_AT` is what says where this family begins.
+  same 146 concepts in `MD_FORMULARIOS/2026-FORMULARIO/` — and the plain-form
+  catalogue is landed too: 86 documents in `PDF_FORMULARIOS/actual-FORMULARIO/` with
+their 86 concepts, plus the AT2026 F22 sample, and 38 provenance records for the 38
+catalogue rows that land no concept (33 with no document, 5 whose document has no
+number). See [Plain forms](#plain-forms). Earlier ATs are not started;
+  `FORMULARIO_FIRST_AT` is what says where this family begins.
 
 - *Suplementos Tributarios*: the type, the identity, the title and the publish
   path are landed, but none of the eight convertible ones is converted yet, because

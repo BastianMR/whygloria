@@ -208,8 +208,16 @@ def reindex_parent(folder: Path, label: str) -> None:
     lines = [f"# {label}", ""]
     for child in sorted(d for d in folder.iterdir() if d.is_dir()):
         year, kind = child.name.split("-", 1)
-        lines.append(f"* [{child.name}]({child.name}/) - {NOUN.get(kind, kind)} SII {year}")
+        lines.append(
+            f"* [{child.name}]({child.name}/) - {NOUN.get(kind, kind)} SII {sii_pdfs.year_label(year)}"
+        )
     write_if_changed(folder / "index.md", "\n".join(lines) + "\n")
+
+
+def folder_order(name: str) -> tuple[int, str]:
+    """Sort folders by year, and the plain-form catalogue after every real year."""
+    year = name.split("-", 1)[0]
+    return (int(year) if year.isdigit() else 10**6, name)
 
 
 def main() -> int:
@@ -237,7 +245,11 @@ def main() -> int:
     for folder in folders:
         sources.setdefault(folder.name, []).append(folder)
     if args.years:
-        sources = {k: v for k, v in sources.items() if int(k.split("-")[0]) in args.years}
+        sources = {
+            k: v
+            for k, v in sources.items()
+            if k.split("-")[0].isdigit() and int(k.split("-")[0]) in args.years
+        }
     if args.kind:
         # One family at a time: a run for a new family must not convert the backlog
         # of the others by accident.
@@ -260,7 +272,7 @@ def main() -> int:
     oficio_session = requests.Session()
     oficio_session.headers.update(sii_pdfs.HEADERS)
 
-    for name in sorted(sources, key=lambda n: (int(n.split("-")[0]), n)):
+    for name in sorted(sources, key=folder_order):
         year, kind = name.split("-", 1)
         if kind not in MD:
             continue

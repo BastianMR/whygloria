@@ -23,6 +23,8 @@ command runs from the repository root.
 | `SRC_OFICIOS/<year>-OFICIO/` | source HTML, oficios up to 2018 | yes |
 | `MD_FORMULARIOS/<AT>-FORMULARIO/` | markdown concepts, declaraciones juradas | yes |
 | `PDF_FORMULARIOS/<AT>-FORMULARIO/` | source PDFs, declaraciones juradas | yes |
+| `MD_FORMULARIOS/actual-FORMULARIO/` | markdown concepts, plain forms (no año tributario) | yes |
+| `PDF_FORMULARIOS/actual-FORMULARIO/` | source PDFs of the plain forms, plus their `.nodoc.txt` / `.sin-numero.txt` records | yes |
 | `SIN_PROCESAR/<year>-<TYPE>/` | download inbox | no |
 
 Data moves one way: a document lands in `SIN_PROCESAR/`, becomes a concept in
@@ -64,6 +66,18 @@ converted into `MD_FORMULARIOS/<AT>-FORMULARIO/` and published to
 `PDF_FORMULARIOS/<AT>-FORMULARIO/`. Their identity is `dj<N>` and
 `dj<N>_instrucciones`, so the two never collapse into each other.
 
+*Plain forms* (F22, F29, F50, F129 and the rest of the catalogue) are the same
+family with no year of their own. Their index is **not yearly**: eleven category
+pages, `3094-3095.html` … `3094-3105.html` (3104 included), whose rows are read
+for the number because the URL never carries it (`F29.pdf`, `3230.pdf`,
+`F3254.1.pdf`, `F4415_PN.pdf`, `F2803b.pdf`). A row links its PDF directly, or only
+through the inline `modal(n)` map on the IVA page, or not at all. A periodic form
+lands in `actual-FORMULARIO` with `source_at: "actual"`; the one form that states
+a year is the F22 sample, which keeps `2026-FORMULARIO`. Identity is
+`formulario-f<N>`. Rows that land no concept are recorded next to the sources:
+`<stem>.nodoc.txt` for a row with no document, `<stem>.sin-numero.txt` for a
+document whose row prints no number. See `ARCHITECTURE.md`.
+
 ## Checklist
 
 - [ ] **1. Check the mirror** — `python scripts/sii_pdfs.py --check`
@@ -73,7 +87,9 @@ converted into `MD_FORMULARIOS/<AT>-FORMULARIO/` and published to
 - [ ] **2. Download what is missing** — `python scripts/sii_pdfs.py --download`
   Fetches only the absent files, into `SIN_PROCESAR/`. Resumable: re-running is safe.
   `--years` and `--kind` narrow a run to one year or one family, so landing a new
-  family never downloads the backlog of the others.
+  family never downloads the backlog of the others. The plain-form catalogue is part
+  of the default run under the `actual` token, which `--years` does not accept: run
+  `--kind FORMULARIO` to reach it explicitly.
 - [ ] **3. Unpack the zip circulares** — `python scripts/sii_pdfs.py --unpack`
   Extracts the circular itself into the inbox; the *Suplemento Tributario* stays in the archive.
   The nine archives that shipped one are gone: their *Suplementos* wait in
@@ -90,7 +106,9 @@ converted into `MD_FORMULARIOS/<AT>-FORMULARIO/` and published to
   BOM and tags included.
 - [ ] **6. Publish the sources** — `python scripts/sii_pdfs.py --publish`
   Moves the converted files from `SIN_PROCESAR/` into `PDF_<TYPE>/` — or into
-  `SRC_OFICIOS/` for the HTML years — and rebuilds those indexes.
+  `SRC_OFICIOS/` for the HTML years — and rebuilds those indexes. It also rewrites
+  the plain-form catalogue records (`<stem>.nodoc.txt`, `<stem>.sin-numero.txt`)
+  from a fresh read of the eleven pages, so a row SII adds or empties shows up there.
 - [ ] **7. Validate** — `python scripts/check_okf.py` and `python scripts/check_duplicates.py`
   Expect `0 problems` and `0 exact duplicate groups`. Title collisions are informational.
 - [ ] **8. Re-check the backlog** — `python scripts/sii_pdfs.py --pending`
@@ -116,6 +134,8 @@ by document number, inside the folder with the same `<year>-<TYPE>` name:
 | `PDF_CIRCULARES/2013-CIRCULAR/circu15_suplemento.pdf` | `MD_CIRCULARES/2013-CIRCULAR/2013_CIRCULAR_circu15_suplemento.md` |
 | `PDF_FORMULARIOS/2026-FORMULARIO/formulario-dj1811.pdf` | `MD_FORMULARIOS/2026-FORMULARIO/2026_FORMULARIO_formulario-dj1811.md` |
 | `PDF_FORMULARIOS/2026-FORMULARIO/formulario-dj1811-instrucciones.pdf` | `MD_FORMULARIOS/2026-FORMULARIO/2026_FORMULARIO_formulario-dj1811-instrucciones.md` |
+| `PDF_FORMULARIOS/actual-FORMULARIO/formulario-f29.pdf` | `MD_FORMULARIOS/actual-FORMULARIO/actual_FORMULARIO_formulario-f29.md` |
+| `PDF_FORMULARIOS/2026-FORMULARIO/formulario-f22-preliminar.pdf` | `MD_FORMULARIOS/2026-FORMULARIO/2026_FORMULARIO_formulario-f22-preliminar.md` |
 | `PDF_OFICIOS/2019-OFICIO/oficio-renta-2722-2019-12-30.pdf` | `MD_OFICIOS/2019-OFICIO/2019_OFICIO_oficio-renta-2722-2019-12-30.md` |
 | `SRC_OFICIOS/2013-OFICIO/oficio-renta-2722.html` | `MD_OFICIOS/2013-OFICIO/2013_OFICIO_oficio-renta-2722.md` |
 
@@ -135,6 +155,12 @@ by document number, inside the folder with the same `<year>-<TYPE>` name:
   `formulario-dj<N>-instrucciones.pdf` to `*FORMULARIO*formulario-dj<N>-instrucciones.md`.
   A DJ number names two documents (the layout and its instructions), so the
   `-instrucciones` suffix is part of the identity, `dj<N>_instrucciones`.
+- `formulario-f<N>.pdf` maps to `*FORMULARIO*formulario-f<N>.md` and keys
+  `formulario-f<N>`: a plain form has no año tributario, so it lives in
+  `actual-FORMULARIO` with `source_at: "actual"`. The source and the concept share
+  the stem, because the number alone does not say which document a file is when a
+  row yields more than one (`_certificado`, `_seccion2`, `_pn`, `_pj`) or when the
+  form is the `-preliminar` sample.
 - Suffixes such as `_afecta` are the same document, not a second one.
 
 ## Naming quirks to expect
@@ -149,6 +175,11 @@ by document number, inside the folder with the same `<year>-<TYPE>` name:
 | `circu<N>_suplemento.<ext>` | `2013-CIRCULAR/circu15_suplemento.pdf` | the *Suplemento Tributario* that shipped inside `circu15.zip`: same folder, same number, own identity |
 | `formulario-dj<N>(-instrucciones).pdf` | `2026-FORMULARIO/formulario-dj1811-instrucciones.pdf` | a declaración jurada and its separate instructions: one DJ number, two documents, own identity each |
 | `<stem>.source.txt` | `2026-FORMULARIO/formulario-dj1811.source.txt` | where the source came from and when: `url`, `at` (*año tributario*), `retrieved` |
+| `<stem>.source.txt` (catalogue) | `actual-FORMULARIO/formulario-f29.source.txt` | same, with `at: actual`, the `label` the row printed and the `page` that listed it |
+| `formulario-f<N>.pdf` with a suffix | `actual-FORMULARIO/formulario-f3500_seccion2.pdf` | a second or third document of one row: `_certificado`, `_seccion2`, `_seccion3`, `_pn`, `_pj` |
+| `<stem>.nodoc.txt` | `actual-FORMULARIO/formulario-f2272.nodoc.txt` | a catalogue row that names no document (or whose document another page owns): row label, page, date |
+| `<stem>.sin-numero.txt` | `actual-FORMULARIO/dj_articulo_75_ct.sin-numero.txt` | a catalogue row that serves a document but prints no number: no concept, no identity |
+| `-preliminar` in the stem | `2026-FORMULARIO/formulario-f22-preliminar.pdf` | the F22 sample (`2026 preliminar, solo muestra, no válido para declarar`); the valid form lands as `formulario-f22` |
 | `<stem>.blocked.txt` | `2016-CIRCULAR/circu14_suplemento.blocked.txt` | a source this toolchain cannot convert, with the sha256, what was observed and where the binary is kept |
 
 ## Snapshot 2026-11-09
@@ -158,8 +189,15 @@ by document number, inside the folder with the same `<year>-<TYPE>` name:
 - Declaraciones juradas: AT2026 is mirrored end to end — 73 layouts and 73 sets of
   instructions in `PDF_FORMULARIOS/2026-FORMULARIO/` and the same 146 concepts in
   `MD_FORMULARIOS/2026-FORMULARIO/`, each with its `source_url` and `source_at`.
-  The plain forms (F22, F29, F50) and the other ATs are not started. See
-  `odd/tasks/formularios-family.md`.
+  Earlier ATs are not started. See `odd/tasks/formularios-family.md`.
+- Plain forms: the catalogue is landed. The parser reads **122 rows** across eleven
+  category pages (`3094-3095` … `3094-3105`, 3104 included): 78 rows carry a direct
+  href, 19 expose their PDF only through `modal(n)`, 25 have no document. That is
+  92 document links, 86 of which land as concepts in
+  `MD_FORMULARIOS/actual-FORMULARIO/` and `PDF_FORMULARIOS/actual-FORMULARIO/`; the
+  AT2026 F22 sample makes 2026-FORMULARIO 147 sources and 147 concepts. The 38
+  rows that land no concept are recorded next to the sources — 33 `nodoc`, 5
+  `sin-numero`. Measured 2026-11-14.
 - Oficios: 2019-2026 is mirrored end to end — 3.019 documents in
   `PDF_OFICIOS/<year>-OFICIO/` and the same in `MD_OFICIOS/`. 2013 is mirrored as
   HTML in `SRC_OFICIOS/2013-OFICIO/` plus its 175 concepts in

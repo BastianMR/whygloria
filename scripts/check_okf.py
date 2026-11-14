@@ -29,7 +29,7 @@ import sii_pdfs
 import vigencia
 
 ROOT = Path(__file__).resolve().parents[1]
-FOLDER_RE = re.compile(r"^(\d{4})-(CIRCULAR|RESOLUCION|OFICIO|FORMULARIO)$")
+FOLDER_RE = re.compile(r"^(\d{4}|actual)-(CIRCULAR|RESOLUCION|OFICIO|FORMULARIO)$")
 DOC_TYPES = {
     "CIRCULAR": ("SII Circular", "circular"),
     "RESOLUCION": ("SII Resolución", "resolucion"),
@@ -40,6 +40,14 @@ DOC_TYPES = {
 # the same publication pair; the title is what says which of the two a file is.
 FORMULARIO_TITLE_RE = re.compile(
     r"^(?:Instrucciones )?Declaraci[oó]n Jurada N[°º] \d+ \(AT\d{4}\)$"
+)
+# A plain form has no año tributario of its own, so its title carries none — except
+# for the one SII versions by AT (the F22 sample), whose folder says which year it
+# serves, and the sibling documents of a row that yields more than one file.
+CATALOGO_TITLE_RE = re.compile(
+    r"^Formulario N[°º] [A-Z0-9][A-Z0-9-]*"
+    r"(?: \((?:AT\d{4}, )?(?:preliminar|persona natural|persona jurídica"
+    r"|certificado|sección \d+)\))?$"
 )
 # A *Suplemento Tributario* is not a circular, even though it is published inside a
 # circular's `.zip` and shares its number: it is its own document type, so it reuses
@@ -77,6 +85,19 @@ def extract_title(body: str, doc_type: str, year: str, path: Path) -> str:
     # A formulario is dated with the *año tributario* of its folder, because that is
     # the year the document serves and the year its identity belongs to. The layout
     # and its instructions share the DJ number, so the title says which one it is.
+    # A plain form has no year, and one that has one lives in that AT's folder.
+    catalogo = sii_pdfs.catalogo_key(path.name)
+    if catalogo:
+        number = sii_pdfs.catalogo_number(catalogo)
+        display = ("F" + number.upper()) if number[:1].isalpha() else number.upper()
+        parts = [f"AT{year}"] if year.isdigit() else []
+        if sii_pdfs.catalogo_preliminar(catalogo):
+            parts.append("preliminar")
+        kind = sii_pdfs.catalogo_kind(catalogo)
+        if kind in sii_pdfs.CATALOGO_KIND_LABELS:
+            parts.append(sii_pdfs.CATALOGO_KIND_LABELS[kind])
+        suffix = f" ({', '.join(parts)})" if parts else ""
+        return f"Formulario N° {display}{suffix}"
     formulario = sii_pdfs.formulario_key(path.name)
     if formulario:
         number = re.search(r"\d+", formulario)
@@ -186,7 +207,9 @@ def concept_meta(
     source = metadata.mirror_pdf(path, ROOT)
     if source is not None:
         # Attribution the SII terms require: every concept names the page it came from.
-        meta["source_url"] = sii_pdfs.document_url(kind, int(year), source.name)
+        # A formulario folder can be the plain-form catalogue, which has no year.
+        year_arg = int(year) if year.isdigit() else sii_pdfs.FORMULARIO_CATALOGO
+        meta["source_url"] = sii_pdfs.document_url(kind, year_arg, source.name)
     if kind == "FORMULARIO":
         # A formulario is indexed by *año tributario*, and the same DJ number means a
         # different layout every AT. Neither fact can be read back out of the name, so
@@ -337,17 +360,33 @@ def metadata_problems(relative, data: dict, path: Path | None = None) -> list[st
                 f"{relative}: title is not 'Suplemento Tributario N° <N> (<año>)': "
                 f"{data.get('title')!r}"
             )
-        if expected == DOC_TYPES["FORMULARIO"][0] and not FORMULARIO_TITLE_RE.match(
-            str(data.get("title") or "")
+        if expected == DOC_TYPES["FORMULARIO"][0] and not (
+            FORMULARIO_TITLE_RE.match(str(data.get("title") or ""))
+            or CATALOGO_TITLE_RE.match(str(data.get("title") or ""))
         ):
             problems.append(
-                f"{relative}: title is not 'Declaración Jurada N° <N> (AT<año>)' or "
-                f"'Instrucciones Declaración Jurada N° <N> (AT<año>)': "
-                f"{data.get('title')!r}"
+                f"{relative}: title is not 'Declaración Jurada N° <N> (AT<año>)', "
+                f"'Instrucciones Declaración Jurada N° <N> (AT<año>)' or "
+                f"'Formulario N° <N>': {data.get('title')!r}"
             )
     source_at = data.get("source_at")
     if source_at is not None:
-        if not isinstance(source_at, str) or not re.fullmatch(r"\d{4}", source_at):
+        catalog_year = (
+            path is not None
+            and FOLDER_RE.match(path.parent.name)
+            and FOLDER_RE.match(path.parent.name).group(1) == sii_pdfs.FORMULARIO_CATALOGO
+        )
+        if not isinstance(source_at, str):
+            problems.append(f"{relative}: 'source_at' is a string: {source_at!r}")
+        elif source_at == sii_pdfs.FORMULARIO_CATALOGO:
+            # A plain form has no año tributario, and `actual` says so instead of
+            # inventing one. It is only true inside the catalogue's own folder.
+            if not catalog_year:
+                problems.append(
+                    f"{relative}: 'source_at' {source_at!r} only belongs in a "
+                    f"{sii_pdfs.FORMULARIO_CATALOGO}- folder"
+                )
+        elif not re.fullmatch(r"\d{4}", source_at):
             problems.append(f"{relative}: 'source_at' is not a 4-digit año tributario: {source_at!r}")
         elif path is not None and FOLDER_RE.match(path.parent.name):
             # A declaración jurada is filed by the año tributario, so the concept's

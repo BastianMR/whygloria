@@ -34,6 +34,24 @@ read from the page and never built from the number. A DJ is therefore two
 documents under one number, `dj<N>` (the layout) and `dj<N>_instrucciones`, and
 both carry their own `source_url` plus the `source_at` they belong to.
 
+The plain forms (F22, F29, F50, F129 and the rest of the catalogue) are the same
+family with the opposite shape: their index is not yearly at all. It is eleven
+category pages under `/ayudas/formularios/` (`3094-3095.html` … `3094-3105.html`,
+including `3094-3104.html`), whose menu is built from `js/funciones.js`. A row
+carries its number in the table, never in the URL, and three kinds of row share
+the page: one with a direct link, one whose PDF exists only inside the inline
+`modal(n)` map (`url_aux`), and one with no document at all. A form with no year
+of its own therefore lands in the `actual-FORMULARIO` folder with
+`source_at: "actual"`, never in an invented year, and a form that states a year
+(the F22 the catalogue points at, whose link is a second-level page carrying
+`f22_at<AT>.pdf`) keeps the `<AT>-FORMULARIO` folder it already uses.
+
+Rows that name no document are recorded, not dropped: `<stem>.nodoc.txt` says
+which row of which page produced nothing. Rows that do serve a document but
+carry no number are recorded as `<stem>.sin-numero.txt` and get no concept,
+because a document without a number has no identity here and a filename is not
+one.
+
 Downloads land in the gitignored `SIN_PROCESAR/` inbox. `--publish` moves the
 already converted ones into the versioned `PDF_<TYPE>/` mirror, or into
 `SRC_OFICIOS/` for the HTML branch.
@@ -52,10 +70,12 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import html
 import re
 import shutil
 import sys
 import time
+import unicodedata
 import zipfile
 from datetime import date
 from pathlib import Path
@@ -131,6 +151,64 @@ FORMULARIO_FIRST_AT = 2026
 # suffix is what keeps them apart, exactly like `circu<N>_suplemento`.
 DJ_KEY_RE = re.compile(r"(?:^|_)formulario-dj(\d+)(-instrucciones)?$", re.IGNORECASE)
 
+# The plain forms have no yearly index: SII publishes them as eleven category pages
+# whose menu is built by `menu3094` from `js/funciones.js`. `3094-3104.html` is a
+# real page (three rows about notifications), not a hole in the range.
+FORMULARIO_CATALOGO = "actual"
+FORMULARIO_CATALOGO_PAGES = (
+    3095,
+    3096,
+    3097,
+    3098,
+    3099,
+    3100,
+    3101,
+    3102,
+    3103,
+    3104,
+    3105,
+)
+FORMULARIO_CATALOGO_PAGE = "https://www.sii.cl/ayudas/formularios/3094-{page}.html"
+# The only row of the catalogue that links a page instead of a document is F22, whose
+# page carries one PDF per *año tributario* (`f22_at<AT>.pdf`). It is a sample: the
+# page itself says so, and the caveat is carried into the manifest verbatim.
+FORMULARIO_SECTION_PAGE = "https://www.sii.cl/ayudas/formularios/3094-form22-3097.html"
+ROW_RE = re.compile(r"<tr[^>]*>(.*?)</tr>", re.S | re.I)
+CELL_RE = re.compile(r"<td[^>]*>(.*?)</td>", re.S | re.I)
+HREF_RE = re.compile(r"""href\s*=\s*["']([^"']*)["']""", re.I)
+ANCHOR_RE = re.compile(r"""<a\b[^>]*href\s*=\s*["']([^"']+)["']""", re.I)
+PARAGRAPH_RE = re.compile(r"(?is)<p[^>]*>(.*?)</p>")
+TAG_RE = re.compile(r"<[^>]+>")
+MODAL_CALL_RE = re.compile(r"modal\((\d+)\)", re.I)
+MODAL_MAP_RE = re.compile(
+    r'if\s*\(\s*par\s*==\s*(\d+)\s*\)\s*\{[^}]*?url_aux\s*=\s*"([^"]+)"', re.I
+)
+# The number cell is the identity and the URL is not: `F29.pdf`, `3230.pdf`,
+# `F3254.1.pdf`, `F3248_1.pdf`, `F4415_PN.pdf` and `F2803b.pdf` are all forms whose
+# filename says nothing usable. The cell says `29`, `3230`, `3254.1`, `3248.1`,
+# `4415`, `2803 B`.
+CATALOGO_CELL_NC_RE = re.compile(r"^F?NC\s*(\d+)$", re.I)
+CATALOGO_CELL_CERT_RE = re.compile(r"^F?(\d+)\s+[Cc]ertificado$")
+CATALOGO_CELL_NUMBER_RE = re.compile(r"^F?(\d+(?:\.\d+)?)\s*([A-Za-z])?$")
+# `formulario-f<number>`, plus the suffix that says which of two or more documents
+# a row yields (`_certificado`, `_seccion2`, `_pn`, `_pj`) and the `-preliminar`
+# marker of the sample F22. A dot inside a number becomes a dash (`3113-1`), because
+# a dot in a concept stem collides with the extension split every reader relies on.
+CATALOGO_KEY_RE = re.compile(
+    r"(?:^|_)formulario-f([a-z0-9]+(?:-[0-9]+)*)(-preliminar)?"
+    r"(?:_(certificado|seccion[0-9]+|pn|pj))?$",
+    re.IGNORECASE,
+)
+CATALOGO_KIND_LABELS = {
+    "certificado": "certificado",
+    "seccion2": "sección 2",
+    "seccion3": "sección 3",
+    "pn": "persona natural",
+    "pj": "persona jurídica",
+}
+NODOC_RECORD_SUFFIX = ".nodoc.txt"
+SIN_NUMERO_RECORD_SUFFIX = ".sin-numero.txt"
+
 # Oficios do not follow the yearly-index shape. The page is a shell that posts to
 # an API, the "download" is a GET to a blob rather than a link to a `.pdf`, and a
 # number is not unique: it repeats inside a materia (a second publication of the
@@ -169,14 +247,20 @@ def index_links(session: requests.Session, kind: str, year: int) -> dict[str, st
     return dict(sorted(links.items()))
 
 
-def publishes(kind: str, year: int) -> bool:
+def publishes(kind: str, year) -> bool:
     """Whether a family publishes anything in that year at all.
 
     A formulario is indexed by *año tributario*, not by calendar year, and the DJ
     slice starts at AT2026, so asking SII for an earlier formulario year would be a
-    fabricated URL instead of a listing.
+    fabricated URL instead of a listing. The plain-form catalogue has no year at all,
+    so it is addressed by a token instead: one listing for the whole catalogue, and
+    no year for the other families, which would be the same fabricated request.
     """
-    return kind != "FORMULARIO" or year >= FORMULARIO_FIRST_AT
+    if kind != "FORMULARIO":
+        return isinstance(year, int)
+    if year == FORMULARIO_CATALOGO:
+        return True
+    return isinstance(year, int) and year >= FORMULARIO_FIRST_AT
 
 
 def formulario_source_name(number: str | int, instructions: bool = False) -> str:
@@ -184,7 +268,34 @@ def formulario_source_name(number: str | int, instructions: bool = False) -> str
     return f"formulario-dj{int(number)}" + ("-instrucciones" if instructions else "") + ".pdf"
 
 
-def formulario_links(session: requests.Session, at: int) -> dict[str, str]:
+def formulario_links(session: requests.Session, at) -> dict[str, str]:
+    """Every formulario source of one index: `{source name: url}`."""
+    return {
+        name: record["url"] for name, record in formulario_records(session, at).items()
+    }
+
+
+def formulario_records(session: requests.Session, at) -> dict[str, dict]:
+    """The declaraciones juradas and the AT-versioned plain forms of one index.
+
+    An *año tributario* index lists the DJs of that year. The plain-form catalogue is
+    a different index (`FORMULARIO_CATALOGO`) with no year, and the one form it lists
+    that does name a year is fetched separately and filed under that AT, so the two
+    shapes never land in the same folder by accident.
+    """
+    if at == FORMULARIO_CATALOGO:
+        return catalogo_documents(session)
+    records = {
+        name: {"url": url, "at": str(at)}
+        for name, url in dj_links(session, int(at)).items()
+    }
+    for record in catalogo_at_forms(session).values():
+        if record["at"] == str(at):
+            records[record["name"]] = record
+    return dict(sorted(records.items()))
+
+
+def dj_links(session: requests.Session, at: int) -> dict[str, str]:
     """The declaraciones juradas of one *año tributario*, layout and instructions.
 
     The page lists each DJ twice: `layout_f<N>.pdf` under LAYOUT FORM. N° and
@@ -205,15 +316,276 @@ def formulario_links(session: requests.Session, at: int) -> dict[str, str]:
     return dict(sorted(links.items()))
 
 
-def formulario_key(name: str) -> str:
-    """`dj<N>` for a layout, `dj<N>_instrucciones` for its instructions."""
-    match = DJ_KEY_RE.search(Path(name).stem)
+def catalogo_key(name: str) -> str:
+    """`formulario-f<N>` for a plain-form source or concept, or the empty string.
+
+    The declraciones juradas key as `dj<N>`, so the two index shapes of the same
+    family never collide and the existing keys do not move.
+    """
+    match = CATALOGO_KEY_RE.search(Path(name).stem)
     if not match:
         return ""
-    number, instructions = match.groups()
-    return f"dj{number}" + ("_instrucciones" if instructions else "")
+    number, preliminar, kind = match.groups()
+    key = f"formulario-f{number.lower()}"
+    if preliminar:
+        key += "-preliminar"
+    if kind:
+        key += f"_{kind.lower()}"
+    return key
 
 
+def catalogo_number(key: str) -> str:
+    """The number part of a catalogue key: `29`, `3113-1`, `nc7`, `2803b`."""
+    match = re.fullmatch(
+        r"formulario-f([a-z0-9]+(?:-[0-9]+)*)(?:-preliminar)?"
+        r"(?:_(?:certificado|seccion[0-9]+|pn|pj))?",
+        key,
+        re.IGNORECASE,
+    )
+    return match.group(1).lower() if match else ""
+
+
+def catalogo_kind(key: str) -> str:
+    """Which document of a two-or-more-document row the key names, if any."""
+    match = re.search(
+        r"formulario-f[a-z0-9]+(?:-[0-9]+)*(?:-preliminar)?_([a-z0-9]+)$",
+        key,
+        re.IGNORECASE,
+    )
+    return match.group(1).lower() if match else ""
+
+
+def catalogo_preliminar(key: str) -> bool:
+    """Whether the key names the `preliminar` sample SII publishes before the form."""
+    return bool(re.search(r"formulario-f[a-z0-9]+(?:-[0-9]+)*-preliminar", key, re.I))
+
+
+def catalogo_cell_number(cell: str) -> str:
+    """The identity number a catalogue row's first cell names, or the empty string.
+
+    Read from the cell, never from the URL: SII's filenames are not the number
+    (`F29.pdf`, `3230.pdf`, `F3254.1.pdf`, `F3248_1.pdf`, `F4415_PN.pdf`,
+    `F2803b.pdf`). A cell that names no number (`S/N`, a prose description) has no
+    identity here.
+    """
+    value = cell_text(cell)
+    match = CATALOGO_CELL_NC_RE.match(value)
+    if match:
+        return f"nc{match.group(1)}"
+    match = CATALOGO_CELL_CERT_RE.match(value)
+    if match:
+        return match.group(1)
+    match = CATALOGO_CELL_NUMBER_RE.match(value)
+    if match:
+        digits, letter = match.groups()
+        # A dot belongs to the number cell, not to the concept stem.
+        return (digits + (letter or "")).lower().replace(".", "-")
+    return ""
+
+
+def cell_text(fragment: str) -> str:
+    """Visible text of one HTML fragment, entities and runs of spaces resolved."""
+    text = TAG_RE.sub(" ", fragment)
+    text = html.unescape(text).replace("\xa0", " ")
+    return re.sub(r"\s+", " ", text).strip()
+
+
+def catalogo_row(page: str, row: str, modal_map: dict[str, str]) -> dict:
+    """One `<tr>` of a category page, with the document links it actually yields."""
+    cells = [cell_text(cell) for cell in CELL_RE.findall(row)]
+    hrefs = [urljoin(page, href) for href in HREF_RE.findall(row)]
+    calls = MODAL_CALL_RE.findall(row)
+    for call in calls:
+        # The IVA page keeps its 19 PDFs in the inline `modal(n)` map, with the
+        # anchor pointing at `#myModal` and the URL only reachable through `url_aux`.
+        target = modal_map.get(call)
+        if target:
+            hrefs.append(urljoin(page, target))
+    number = catalogo_cell_number(cells[0]) if cells else ""
+    documents = [
+        href
+        for href in hrefs
+        if urlsplit(href).path.lower().endswith((".pdf", ".doc", ".docx"))
+    ]
+    # The columns are not the same on every page: most print Número | Clasificación |
+    # Título, while 3094-3103.html prints Número | Título | Descripción | Uso.
+    if not number and cells:
+        label, classification = cells[0], ""
+    elif len(cells) >= 4:
+        label, classification = cells[1], ""
+    else:
+        label = cells[-1] if cells else ""
+        classification = cells[1] if number and len(cells) >= 3 else ""
+    # A row whose only link is a page is not a document of this family, except the
+    # F22 page, which is a second-level index of the AT-versioned form.
+    section = next(
+        (href for href in hrefs if re.search(r"3094-form22-\d+\.html?$", href, re.I)), ""
+    )
+    return {
+        "page": page,
+        "number": number,
+        "label": label,
+        "classification": classification,
+        "hrefs": hrefs,
+        "documents": documents,
+        "modal": bool(calls),
+        "section": section,
+    }
+
+
+def catalogo_rows(session: requests.Session) -> list[dict]:
+    """Every data row of the eleven category pages, in page order."""
+    rows: list[dict] = []
+    for number in FORMULARIO_CATALOGO_PAGES:
+        page = FORMULARIO_CATALOGO_PAGE.format(page=number)
+        response = session.get(page, timeout=60)
+        response.raise_for_status()
+        text = response.content.decode("utf-8-sig", "replace")
+        modal_map = {
+            par: target for par, target in MODAL_MAP_RE.findall(text)
+        }
+        for raw in ROW_RE.findall(text):
+            # A `<tr>` with no cell is the header row.
+            if "<td" not in raw.lower():
+                continue
+            rows.append(catalogo_row(page, raw, modal_map))
+    return rows
+
+
+def extra_document_suffix(url: str, base_url: str, index: int) -> str:
+    """The suffix that tells an extra document of one row from its main one.
+
+    `F3210.pdf` ships next to `certificadoF3210.pdf` and `F3500.pdf` next to
+    `F3500_seccion2.pdf` and `F3500_seccion3.pdf`. They are distinct files, so they
+    are distinct keys: `formulario-f3210_certificado`, `formulario-f3500_seccion2`.
+    """
+    stem = Path(urlsplit(url).path).stem.lower()
+    base = Path(urlsplit(base_url).path).stem.lower()
+    if stem.startswith(base):
+        tail = stem[len(base) :]
+    else:
+        tail = re.sub(r"\d+", "", stem)
+        residue = re.sub(r"\d+", "", base)
+        if residue and tail.endswith(residue):
+            tail = tail[: -len(residue)]
+    suffix = re.sub(r"[^a-z0-9]+", "", tail)
+    return suffix or f"anexo{index}"
+
+
+def catalogo_at_forms(session: requests.Session) -> dict[str, dict]:
+    """The AT-versioned forms the catalogue points at, through their own page.
+
+    Only F22 has one, and its page carries a single PDF named `f22_at<AT>.pdf`. The
+    page calls it what it is — a preliminary sample — so the sample is keyed
+    `formulario-f22-preliminar` and carries the caveat, and the valid form published
+    later lands as `formulario-f22` without anyone mistaking one for the other.
+    """
+    response = session.get(FORMULARIO_SECTION_PAGE, timeout=60)
+    response.raise_for_status()
+    page = response.content.decode("utf-8-sig", "replace")
+    forms: dict[str, dict] = {}
+    for match in ANCHOR_RE.finditer(page):
+        href = match.group(1)
+        found = re.search(r"f22_at(\d{4})\.pdf$", urlsplit(href).path, re.I)
+        if not found:
+            continue
+        at = found.group(1)
+        paragraphs = PARAGRAPH_RE.findall(page[: match.start()])
+        caveat = cell_text(paragraphs[-1]) if paragraphs else ""
+        preliminar = "preliminar" in caveat.lower() or "no v\u00e1lido" in caveat.lower()
+        name = "formulario-f22" + ("-preliminar" if preliminar else "") + ".pdf"
+        forms[at] = {
+            "name": name,
+            "url": urljoin(FORMULARIO_SECTION_PAGE, href),
+            "at": at,
+            "label": caveat or "Formulario 22",
+            "page": FORMULARIO_SECTION_PAGE,
+            "caveat": caveat,
+        }
+    return forms
+
+
+def document_variant(url: str, index: int = 1) -> str:
+    """The letters SII's own filename uses to tell two documents of one number apart.
+
+    `F4415_PN.pdf` and `F4415_PJ.pdf` are one form for a natural person and one for a
+    legal person, listed as two rows with the same number: the suffix keeps them
+    apart (`formulario-f4415_pn`, `formulario-f4415_pj`) instead of collapsing one
+    into the other.
+    """
+    stem = Path(urlsplit(url).path).stem.lower()
+    tail = re.sub(r"[^a-z]", "", re.sub(r"\d+", "", stem))
+    if tail.startswith("f"):
+        tail = tail[1:]
+    return tail or f"anexo{index}"
+
+
+def catalogo_documents(
+    session: requests.Session, rows: list[dict] | None = None
+) -> dict[str, dict]:
+    """`{source name: record}` for the catalogue rows that name a document.
+
+    A row yields one document, or several when it lists extra files of the same form;
+    two rows that share a number keep both documents through the filename suffix SII
+    itself uses. A document already claimed by an earlier row stays with the page
+    that listed it first. A row without a number yields no document at all, whatever
+    it links: the corpus identifies a document by its number, and a filename is not
+    one.
+    """
+    rows = catalogo_rows(session) if rows is None else rows
+    shared: dict[str, int] = {}
+    for row in rows:
+        if row["documents"] and row["number"]:
+            shared[row["number"]] = shared.get(row["number"], 0) + 1
+    documents: dict[str, dict] = {}
+    seen: dict[str, str] = {}
+    for row in rows:
+        if not row["documents"] or not row["number"]:
+            continue
+        for index, url in enumerate(row["documents"]):
+            if url in seen:
+                continue
+            key = f"formulario-f{row['number']}"
+            if index:
+                key += "_" + extra_document_suffix(url, row["documents"][0], index)
+            elif shared[row["number"]] > 1:
+                key += "_" + document_variant(url)
+            seen[url] = key
+            suffix = Path(urlsplit(url).path).suffix.lower() or ".pdf"
+            documents[key + suffix] = {
+                "url": url,
+                "at": FORMULARIO_CATALOGO,
+                "label": row["label"],
+                "page": row["page"],
+            }
+    return dict(sorted(documents.items()))
+
+
+def catalogo_summary(rows: list[dict], documents: dict[str, dict]) -> str:
+    """The row bookkeeping a count alone hides: where each row's document came from."""
+    direct = sum(1 for row in rows if row["hrefs"] and not row["modal"])
+    modal = sum(1 for row in rows if row["modal"])
+    nodoc = len(rows) - direct - modal
+    paged = sum(
+        1 for row in rows if row["hrefs"] and not row["modal"] and not row["documents"]
+    )
+    links = sum(len(row["documents"]) for row in rows)
+    unnumbered = sum(1 for row in rows if row["documents"] and not row["number"])
+    return (
+        f"{FORMULARIO_CATALOGO}-FORMULARIO: pages={len(FORMULARIO_CATALOGO_PAGES)}"
+        f" rows={len(rows)} direct_href={direct} modal={modal} nodoc={nodoc}"
+        f" document_links={links} documents={len(documents)}"
+        f" unnumbered_rows={unnumbered} direct_without_document={paged}"
+    )
+
+
+def formulario_key(name: str) -> str:
+    """`dj<N>` / `dj<N>_instrucciones`, or `formulario-f<N>` for a plain form."""
+    match = DJ_KEY_RE.search(Path(name).stem)
+    if match:
+        number, instructions = match.groups()
+        return f"dj{number}" + ("_instrucciones" if instructions else "")
+    return catalogo_key(name)
 
 def oficio_records(session: requests.Session, year: int) -> dict[str, dict]:
     """The oficio register for one year, keyed by published file name.
@@ -362,7 +734,10 @@ def write_source_record(source: Path, record: dict) -> Path:
 
     A formulario records the *año tributario* it belongs to instead of a materia:
     the same DJ number is a different document every AT, and the number alone does
-    not say which year the layout serves.
+    not say which year the layout serves. A plain form has no year at all, so it
+    records `at: actual` and the row it came from: which category page listed it and
+    what that page called it are not derivable from the source name either. A form
+    whose page prints a caveat (the F22 sample) carries it verbatim.
     """
     path = source_record_path(source)
     lines = [f"source: {source.name}", f"url: {record['url']}"]
@@ -373,7 +748,13 @@ def write_source_record(source: Path, record: dict) -> Path:
             f"doc_url: {record.get('doc_url', '')}",
             f"materia: {record.get('materia', '')}",
         ]
+    if record.get("label"):
+        lines.append(f"label: {record['label']}")
+    if record.get("page"):
+        lines.append(f"page: {record['page']}")
     lines.append(f"retrieved: {date.today().isoformat()}")
+    if record.get("caveat"):
+        lines.append(f"caveat: {record['caveat']}")
     path.write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
     return path
 
@@ -529,7 +910,9 @@ def keys(names) -> set:
     Tributario* shares the circular's number and is a different document, so its key
     is the circular's plus the suffix that says which of the two it is. A
     declaración jurada also ships two documents under one number, so `dj<N>` is the
-    layout and `dj<N>_instrucciones` the instructions.
+    layout and `dj<N>_instrucciones` the instructions. A plain form is keyed
+    `formulario-f<N>`, which is a different shape from the DJ keys of the same
+    family, so neither moves.
     """
     found: set = set()
     for name in names:
@@ -670,10 +1053,11 @@ def number_key(path: Path) -> tuple[int, str]:
     formulario = formulario_key(path.name)
     if formulario:
         number = re.search(r"\d+", formulario)
-        return (
-            int(number.group()) if number else 10**6,
-            "1" if formulario.endswith("_instrucciones") else "0",
-        )
+        # Two documents of one number (a DJ and its instructions, a form and its
+        # certificate) keep their order through the key itself, so the layout still
+        # sorts before its instructions and a plain form after nothing.
+        rank = "1" if formulario.endswith("_instrucciones") else "0"
+        return (int(number.group()) if number else 10**6, rank + formulario)
     match = OFICIO_KEY_RE.search(path.stem)
     if match:
         return (int(match.group(2)), f"{match.group(3)}-{match.group(1)}")
@@ -702,8 +1086,128 @@ def reindex_mirror(kind: str) -> None:
     lines = [f"# {root.name}", ""]
     for child in sorted(d for d in root.iterdir() if d.is_dir()):
         year, label = child.name.split("-", 1)
-        lines.append(f"* [{child.name}]({child.name}/) - {NOUN.get(label, label)} SII {year}")
+        lines.append(
+            f"* [{child.name}]({child.name}/) - {NOUN.get(label, label)} SII {year_label(year)}"
+        )
     write_if_changed(root / "index.md", "\n".join(lines) + "\n")
+
+
+def year_label(year) -> str:
+    """The year as a folder name says it: `2026`, or `actual` for the plain forms."""
+    return "actual" if year == FORMULARIO_CATALOGO else str(year)
+
+
+def record_slug(text: str, limit: int = 60) -> str:
+    """A filename-safe form of a row label, for rows that name no identity."""
+    folded = unicodedata.normalize("NFKD", text.lower())
+    folded = "".join(char for char in folded if not unicodedata.combining(char))
+    slug = re.sub(r"[^a-z0-9]+", "-", folded).strip("-")
+    return slug[:limit].rstrip("-") or "fila"
+
+
+def catalogo_record_text(
+    row: dict, reason: str, owner: str = "", form_named: str = ""
+) -> str:
+    """The provenance of a catalogue row that lands no concept.
+
+    A row without a document and a row whose document has no number are both facts
+    about the catalogue that a count alone hides: without this, a later reader
+    cannot tell a row SII never filled in from a document this mirror missed.
+    """
+    lines = []
+    if row["number"]:
+        lines.append(f"number: {row['number']}")
+    lines.append(f"row: {row['label']}")
+    lines.append(f"page: {row['page']}")
+    if row["classification"]:
+        lines.append(f"classification: {row['classification']}")
+    if form_named:
+        lines.append(f"form_named: {form_named}")
+    if owner:
+        lines.append(f"owner: {owner}")
+    lines.append(f"reason: {reason}")
+    lines.append(f"retrieved: {date.today().isoformat()}")
+    return "\n".join(lines) + "\n"
+
+
+def write_catalogo_records(session: requests.Session, rows: list[dict] | None = None) -> int:
+    """Record the catalogue rows that land no concept, next to the mirror.
+
+    Rows are recorded, never dropped: `<stem>.nodoc.txt` for a row with no document,
+    `<stem>.sin-numero.txt` for a document whose row prints no number. Both live in
+    the published folder so the count of catalogue rows stays auditable.
+    """
+    rows = catalogo_rows(session) if rows is None else rows
+    folder = MIRROR["FORMULARIO"] / f"{FORMULARIO_CATALOGO}-FORMULARIO"
+    # Which page owns each document, so a repeated row can say where it went.
+    owners: dict[str, str] = {}
+    by_number: dict[str, str] = {}
+    for row in rows:
+        for url in row["documents"]:
+            owners.setdefault(url, row["page"])
+        if row["number"] and row["documents"]:
+            by_number.setdefault(row["number"], row["page"])
+
+    written = 0
+    for row in rows:
+        repeated = [url for url in row["documents"] if owners[url] != row["page"]]
+        if repeated:
+            # The same file listed twice: the page that listed it first owns it.
+            owner = owners[repeated[0]]
+            path = folder / f"{record_slug(row['label'])}{NODOC_RECORD_SUFFIX}"
+            write_if_changed(
+                path,
+                catalogo_record_text(
+                    row,
+                    "the document is listed first by another category page",
+                    owner=owner,
+                ),
+            )
+            written += 1
+            continue
+        if row["documents"] and not row["number"]:
+            # A document with no number has no identity in this corpus, and a
+            # filename is not one: it is recorded instead of being landed.
+            for url in row["documents"]:
+                stem = Path(urlsplit(url).path).stem
+                path = folder / f"{stem}{SIN_NUMERO_RECORD_SUFFIX}"
+                write_if_changed(
+                    path,
+                    catalogo_record_text(
+                        row,
+                        "the row prints no number, so the document has no identity",
+                    ),
+                )
+                written += 1
+            continue
+        if row["documents"]:
+            continue
+        if row["section"]:
+            # The F22 row links a page of its own, and that page yields the document.
+            continue
+        named = re.search(r"form\.?\s*(\d+)", row["label"], re.I)
+        form_named = named.group(1) if named else ""
+        path = folder / (
+            f"formulario-f{row['number']}{NODOC_RECORD_SUFFIX}"
+            if row["number"]
+            else f"{record_slug(row['label'])}{NODOC_RECORD_SUFFIX}"
+        )
+        if row["hrefs"]:
+            reason = "the row links a page or application, not a document"
+        else:
+            reason = "the row links no document"
+        write_if_changed(
+            path,
+            catalogo_record_text(
+                row,
+                reason,
+                owner=by_number.get(form_named, "") if form_named else "",
+                form_named=form_named,
+            ),
+        )
+        written += 1
+    print(f"catalogue records: {written} in {folder.relative_to(ROOT)}")
+    return written
 
 
 def publish(years: list[int], kinds: tuple = KINDS) -> int:
@@ -739,6 +1243,12 @@ def publish(years: list[int], kinds: tuple = KINDS) -> int:
                     moved += 1
             if target.exists():
                 reindex_files(target)
+    if "FORMULARIO" in kinds and FORMULARIO_CATALOGO in years:
+        # The catalogue rows that land no concept are recorded where a reader of the
+        # mirror will look for them, next to the sources of the same folder.
+        session = requests.Session()
+        session.headers.update(HEADERS)
+        write_catalogo_records(session)
     for kind in kinds:
         reindex_mirror(kind)
     print(f"\npublished {moved}")
@@ -787,7 +1297,13 @@ def listing(years: list[int], kinds: tuple = KINDS) -> int:
             if not publishes(kind, year):
                 continue
             try:
-                links = index_links(session, kind, year)
+                if kind == "FORMULARIO" and year == FORMULARIO_CATALOGO:
+                    rows = catalogo_rows(session)
+                    records = catalogo_documents(session, rows)
+                    links = {name: record["url"] for name, record in records.items()}
+                    print(catalogo_summary(rows, records))
+                else:
+                    links = index_links(session, kind, year)
             except requests.HTTPError as exc:
                 print(f"{year} {kind}: no index ({exc.response.status_code})", file=sys.stderr)
                 continue
@@ -795,14 +1311,14 @@ def listing(years: list[int], kinds: tuple = KINDS) -> int:
                 print(f"{year} {kind}: {exc}", file=sys.stderr)
                 continue
             total += len(links)
-            summary = f"{year}-{kind}: total={len(links)}"
-            if kind == "FORMULARIO":
+            if kind == "FORMULARIO" and year != FORMULARIO_CATALOGO:
                 instructions = [n for n in links if formulario_key(n).endswith("_instrucciones")]
-                summary = (
+                print(
                     f"{year}-{kind}: layouts={len(links) - len(instructions)}"
                     f" instrucciones={len(instructions)} total={len(links)}"
                 )
-            print(summary)
+            elif kind != "FORMULARIO":
+                print(f"{year}-{kind}: total={len(links)}")
             for name, url in links.items():
                 print(f"  {name}\t{url}")
     print(f"\nlisted {total}")
@@ -810,10 +1326,11 @@ def listing(years: list[int], kinds: tuple = KINDS) -> int:
 
 
 def report(rows: list[tuple], missing: dict[str, dict[str, str]], list_missing: bool) -> int:
-    print(f"{'year':<6}{'type':<13}{'sii':>5}{'raw':>5}{'md':>5}{'missing':>9}")
+    print(f"{'year':<7}{'type':<13}{'sii':>5}{'raw':>5}{'md':>5}{'missing':>9}")
     total = 0
     for year, kind, expected, raw, md, absent in rows:
-        print(f"{year:<6}{kind:<13}{expected:>5}{raw:>5}{md:>5}{absent:>9}")
+        # `actual` is the catalogue token, which is one character wider than a year.
+        print(f"{year:<7}{kind:<13}{expected:>5}{raw:>5}{md:>5}{absent:>9}")
         total += absent
     print(f"{'total':<19}{'':>5}{'':>5}{'':>5}{total:>9}")
     if list_missing:
@@ -839,7 +1356,12 @@ def main() -> int:
     )
     parser.add_argument("--vigencia", action="store_true", help="rebuild the supersession map")
     parser.add_argument("--list-missing", action="store_true", help="name every missing file")
-    parser.add_argument("--years", type=int, nargs="+", help=f"default {FIRST_YEAR}..current")
+    parser.add_argument(
+        "--years",
+        type=int,
+        nargs="+",
+        help=f"default {FIRST_YEAR}..current, plus the {FORMULARIO_CATALOGO} catalogue",
+    )
     parser.add_argument(
         "--kind",
         nargs="+",
@@ -848,7 +1370,9 @@ def main() -> int:
     )
     args = parser.parse_args()
 
-    years = args.years or list(range(FIRST_YEAR, date.today().year + 1))
+    years = args.years or list(range(FIRST_YEAR, date.today().year + 1)) + [
+        FORMULARIO_CATALOGO
+    ]
     kinds = tuple(args.kind) if args.kind else KINDS
     if args.vigencia:
         import backfill_metadata
@@ -881,15 +1405,14 @@ def main() -> int:
                     # the manifest but never downloaded.
                     records = oficio_html_records(session, year)
                     links = oficio_html_links(records)
+                elif kind == "FORMULARIO":
+                    # A formulario has to remember where it came from: the exact URL
+                    # and the AT it belongs to (or `actual` for a plain form) cannot
+                    # be derived from the source name later.
+                    records = formulario_records(session, year)
+                    links = {name: record["url"] for name, record in records.items()}
                 else:
                     links = index_links(session, kind, year)
-                    if kind == "FORMULARIO":
-                        # A formulario has to remember both the exact URL and the AT
-                        # it belongs to: neither can be derived from the name later.
-                        records = {
-                            name: {"url": url, "at": str(year)}
-                            for name, url in links.items()
-                        }
             except requests.HTTPError as exc:
                 print(f"{year} {kind}: no index ({exc.response.status_code})", file=sys.stderr)
                 continue
