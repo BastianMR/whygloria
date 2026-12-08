@@ -3329,8 +3329,10 @@
     },
     "MD_CIRCULARES/2019-CIRCULAR/2019_CIRCULAR_circu4.md": {
       "relaciones": [],
-      "replaced_by": [],
-      "status_vigencia": "vigente"
+      "replaced_by": [
+        "MD_RESOLUCIONES/2026-RESOLUCION/2026_RESOLUCION_reso155.md"
+      ],
+      "status_vigencia": "derogado"
     },
     "MD_CIRCULARES/2019-CIRCULAR/2019_CIRCULAR_circu40.md": {
       "relaciones": [],
@@ -4645,7 +4647,8 @@
         }
       ],
       "replaced_by": [
-        "MD_CIRCULARES/2023-CIRCULAR/2023_CIRCULAR_circu31.md"
+        "MD_CIRCULARES/2023-CIRCULAR/2023_CIRCULAR_circu31.md",
+        "MD_CIRCULARES/2026-CIRCULAR/2026_CIRCULAR_circu49.md"
       ],
       "status_vigencia": "derogado"
     },
@@ -5003,8 +5006,10 @@
           "type": "modifica"
         }
       ],
-      "replaced_by": [],
-      "status_vigencia": "vigente"
+      "replaced_by": [
+        "MD_CIRCULARES/2026-CIRCULAR/2026_CIRCULAR_circu49.md"
+      ],
+      "status_vigencia": "derogado"
     },
     "MD_CIRCULARES/2023-CIRCULAR/2023_CIRCULAR_circu32.md": {
       "relaciones": [],
@@ -6383,6 +6388,65 @@
     },
     "MD_CIRCULARES/2026-CIRCULAR/2026_CIRCULAR_circu43.md": {
       "relaciones": [],
+      "replaced_by": [],
+      "status_vigencia": "vigente"
+    },
+    "MD_CIRCULARES/2026-CIRCULAR/2026_CIRCULAR_circu44.md": {
+      "relaciones": [],
+      "replaced_by": [],
+      "status_vigencia": "vigente"
+    },
+    "MD_CIRCULARES/2026-CIRCULAR/2026_CIRCULAR_circu45.md": {
+      "relaciones": [],
+      "replaced_by": [],
+      "status_vigencia": "vigente"
+    },
+    "MD_CIRCULARES/2026-CIRCULAR/2026_CIRCULAR_circu46.md": {
+      "relaciones": [],
+      "replaced_by": [],
+      "status_vigencia": "vigente"
+    },
+    "MD_CIRCULARES/2026-CIRCULAR/2026_CIRCULAR_circu47.md": {
+      "relaciones": [],
+      "replaced_by": [],
+      "status_vigencia": "vigente"
+    },
+    "MD_CIRCULARES/2026-CIRCULAR/2026_CIRCULAR_circu48.md": {
+      "relaciones": [],
+      "replaced_by": [],
+      "status_vigencia": "vigente"
+    },
+    "MD_CIRCULARES/2026-CIRCULAR/2026_CIRCULAR_circu49.md": {
+      "relaciones": [
+        {
+          "raw_text": "Deja sin efecto las Circulares N° 39 de 2022 y N° 31 de 2023 en la forma que se indica.",
+          "target_number": 39,
+          "target_type": "circular",
+          "target_year": 2022,
+          "type": "deroga"
+        },
+        {
+          "raw_text": "Modifica la Circular N° 44 de 2016. | REF.",
+          "target_number": 44,
+          "target_type": "circular",
+          "target_year": 2016,
+          "type": "modifica"
+        },
+        {
+          "raw_text": "DEJA SIN EFECTO CIRCULAR N° 31 DE 2023",
+          "target_number": 31,
+          "target_type": "circular",
+          "target_year": 2023,
+          "type": "deroga"
+        },
+        {
+          "raw_text": "MODIFICA CIRCULAR N° 39 DE 2022 EN LA PARTE QUE INDICA",
+          "target_number": 39,
+          "target_type": "circular",
+          "target_year": 2022,
+          "type": "modifica"
+        }
+      ],
       "replaced_by": [],
       "status_vigencia": "vigente"
     },
@@ -18214,6 +18278,39 @@
       "replaced_by": [],
       "status_vigencia": "vigente"
     },
+    "MD_RESOLUCIONES/2026-RESOLUCION/2026_RESOLUCION_reso155.md": {
+      "relaciones": [
+        {
+          "raw_text": "Derógase a contar de esta fecha, la Circular Conjunta N° 4, de 29 de marzo de 2019, de la Tesorería General de la República.",
+          "target_number": 4,
+          "target_type": "circular",
+          "target_year": 2019,
+          "type": "deroga"
+        }
+      ],
+      "replaced_by": [],
+      "status_vigencia": "vigente"
+    },
+    "MD_RESOLUCIONES/2026-RESOLUCION/2026_RESOLUCION_reso156.md": {
+      "relaciones": [],
+      "replaced_by": [],
+      "status_vigencia": "parcialmente_derogado"
+    },
+    "MD_RESOLUCIONES/2026-RESOLUCION/2026_RESOLUCION_reso157.md": {
+      "relaciones": [],
+      "replaced_by": [],
+      "status_vigencia": "vigente"
+    },
+    "MD_RESOLUCIONES/2026-RESOLUCION/2026_RESOLUCION_reso158.md": {
+      "relaciones": [],
+      "replaced_by": [],
+      "status_vigencia": "vigente"
+    },
+    "MD_RESOLUCIONES/2026-RESOLUCION/2026_RESOLUCION_reso159.md": {
+      "relaciones": [],
+      "replaced_by": [],
+      "status_vigencia": "vigente"
+    },
     "MD_RESOLUCIONES/2026-RESOLUCION/2026_RESOLUCION_reso16.md": {
       "relaciones": [],
       "replaced_by": [
@@ -18221,7 +18318,75 @@
       ],
       "status_vigencia": "derogado"
     },
+    "MD_RESOLUCIONES/2026-RESOLUCION/2026_RESOLUCION_reso160.md": {
+      "relaciones": [],
+      "replaced_by": [],
+      "status_vigencia": "vigente"
+    },
+    "MD_RESOLUCIONES/2026-RESOLUCION/2026_RESOLUCION_reso161.md": {
+      "relaciones": [],
+      "replaced_by": [],
+      "status_vigencia": "vigente"
+    },
+    "MD_RESOLUCIONES/2026-RESOLUCION/2026_RESOLUCION_reso162.md": {
+      "relaciones": [],
+      "replaced_by": [],
+      "status_vigencia": "vigente"
+    },
+    "MD_RESOLUCIONES/2026-RESOLUCION/2026_RESOLUCION_reso163.md": {
+      "relaciones": [],
+      "replaced_by": [],
+      "status_vigencia": "vigente"
+    },
+    "MD_RESOLUCIONES/2026-RESOLUCION/2026_RESOLUCION_reso164.md": {
+      "relaciones": [],
+      "replaced_by": [],
+      "status_vigencia": "vigente"
+    },
+    "MD_RESOLUCIONES/2026-RESOLUCION/2026_RESOLUCION_reso165.md": {
+      "relaciones": [],
+      "replaced_by": [],
+      "status_vigencia": "vigente"
+    },
+    "MD_RESOLUCIONES/2026-RESOLUCION/2026_RESOLUCION_reso166.md": {
+      "relaciones": [],
+      "replaced_by": [],
+      "status_vigencia": "vigente"
+    },
+    "MD_RESOLUCIONES/2026-RESOLUCION/2026_RESOLUCION_reso167.md": {
+      "relaciones": [],
+      "replaced_by": [],
+      "status_vigencia": "vigente"
+    },
+    "MD_RESOLUCIONES/2026-RESOLUCION/2026_RESOLUCION_reso168.md": {
+      "relaciones": [],
+      "replaced_by": [],
+      "status_vigencia": "vigente"
+    },
+    "MD_RESOLUCIONES/2026-RESOLUCION/2026_RESOLUCION_reso169.md": {
+      "relaciones": [],
+      "replaced_by": [],
+      "status_vigencia": "vigente"
+    },
     "MD_RESOLUCIONES/2026-RESOLUCION/2026_RESOLUCION_reso17.md": {
+      "relaciones": [],
+      "replaced_by": [],
+      "status_vigencia": "vigente"
+    },
+    "MD_RESOLUCIONES/2026-RESOLUCION/2026_RESOLUCION_reso170.md": {
+      "relaciones": [
+        {
+          "raw_text": "## MODIFICA RESOLUCIÓN EXENTA N°156 DE 2026, EN LOS TÉRMINOS QUE INDICA.",
+          "target_number": 156,
+          "target_type": "resolucion",
+          "target_year": 2026,
+          "type": "modifica"
+        }
+      ],
+      "replaced_by": [],
+      "status_vigencia": "vigente"
+    },
+    "MD_RESOLUCIONES/2026-RESOLUCION/2026_RESOLUCION_reso171.md": {
       "relaciones": [],
       "replaced_by": [],
       "status_vigencia": "vigente"
@@ -20049,6 +20214,42 @@
       "type": "deroga"
     },
     {
+      "raw_text": "Deja sin efecto las Circulares N° 39 de 2022 y N° 31 de 2023 en la forma que se indica.",
+      "source": "MD_CIRCULARES/2026-CIRCULAR/2026_CIRCULAR_circu49.md",
+      "target": "MD_CIRCULARES/2022-CIRCULAR/2022_CIRCULAR_circu39.md",
+      "target_number": 39,
+      "target_type": "circular",
+      "target_year": 2022,
+      "type": "deroga"
+    },
+    {
+      "raw_text": "DEJA SIN EFECTO CIRCULAR N° 31 DE 2023",
+      "source": "MD_CIRCULARES/2026-CIRCULAR/2026_CIRCULAR_circu49.md",
+      "target": "MD_CIRCULARES/2023-CIRCULAR/2023_CIRCULAR_circu31.md",
+      "target_number": 31,
+      "target_type": "circular",
+      "target_year": 2023,
+      "type": "deroga"
+    },
+    {
+      "raw_text": "Modifica la Circular N° 44 de 2016. | REF.",
+      "source": "MD_CIRCULARES/2026-CIRCULAR/2026_CIRCULAR_circu49.md",
+      "target": "MD_CIRCULARES/2016-CIRCULAR/2016_CIRCULAR_circu44.md",
+      "target_number": 44,
+      "target_type": "circular",
+      "target_year": 2016,
+      "type": "modifica"
+    },
+    {
+      "raw_text": "MODIFICA CIRCULAR N° 39 DE 2022 EN LA PARTE QUE INDICA",
+      "source": "MD_CIRCULARES/2026-CIRCULAR/2026_CIRCULAR_circu49.md",
+      "target": "MD_CIRCULARES/2022-CIRCULAR/2022_CIRCULAR_circu39.md",
+      "target_number": 39,
+      "target_type": "circular",
+      "target_year": 2022,
+      "type": "modifica"
+    },
+    {
       "raw_text": "Modifica Circulares N° 62 de 2025, N° 67 de 2025 y N° 2 de 2026. | REF.",
       "source": "MD_CIRCULARES/2026-CIRCULAR/2026_CIRCULAR_circu7.md",
       "target": "MD_CIRCULARES/2025-CIRCULAR/2025_CIRCULAR_circu62.md",
@@ -21387,6 +21588,24 @@
       "target_number": 36,
       "target_type": "resolucion",
       "target_year": 2024,
+      "type": "modifica"
+    },
+    {
+      "raw_text": "Derógase a contar de esta fecha, la Circular Conjunta N° 4, de 29 de marzo de 2019, de la Tesorería General de la República.",
+      "source": "MD_RESOLUCIONES/2026-RESOLUCION/2026_RESOLUCION_reso155.md",
+      "target": "MD_CIRCULARES/2019-CIRCULAR/2019_CIRCULAR_circu4.md",
+      "target_number": 4,
+      "target_type": "circular",
+      "target_year": 2019,
+      "type": "deroga"
+    },
+    {
+      "raw_text": "## MODIFICA RESOLUCIÓN EXENTA N°156 DE 2026, EN LOS TÉRMINOS QUE INDICA.",
+      "source": "MD_RESOLUCIONES/2026-RESOLUCION/2026_RESOLUCION_reso170.md",
+      "target": "MD_RESOLUCIONES/2026-RESOLUCION/2026_RESOLUCION_reso156.md",
+      "target_number": 156,
+      "target_type": "resolucion",
+      "target_year": 2026,
       "type": "modifica"
     },
     {

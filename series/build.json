@@ -2,7 +2,7 @@
   "artifact": "series/utm.csv, series/ipc.csv",
   "authoritative": false,
   "derived": true,
-  "documents_scanned": 2907,
+  "documents_scanned": 2930,
   "ipc": {
     "first_period": "2012-12",
     "last_period": "2025-11",
