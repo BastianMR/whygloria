@@ -41,7 +41,8 @@ listed on three static pages per year (`<slug>_jadm<year>.htm`), plus a Word twi
 `ley_impuesto_ventas` or `otras_normas`, which this corpus records as `renta`,
 `iva` and `otros`. The page is the only publication of the text, so the page is
 the provenance: it is mirrored into `SRC_OFICIOS/<year>-OFICIO/` and the concept
-is generated from it. 2013 is mirrored; 2014-2018 wait for the same run.
+is generated from it. All six years are mirrored: 1.396 pages across
+`SRC_OFICIOS/<year>-OFICIO/`, 175/109/272/294/273/273 per year from 2013 to 2018.
 
 The pre-2019 branch cannot carry the date in the filename: that date is read from
 the document's own signature, not from the listing, so it is not known before the
@@ -476,8 +477,8 @@ number). See [Plain forms](#plain-forms). Earlier ATs are not started;
   converter gets through them. Each archive keeps its `.source.txt` manifest with
   every member and its sha256.
 - Oficios: 2019-2026 is mirrored (3.019 documents in `PDF_OFICIOS/` and the same
-  in `MD_OFICIOS/`); 2013 is mirrored as HTML in `SRC_OFICIOS/2013-OFICIO/` plus
-  its concepts, and 2014-2018 wait for the same run. The branch is not converted
+  in `MD_OFICIOS/`); 2013-2018 is mirrored as HTML in `SRC_OFICIOS/<year>-OFICIO/`
+  plus its concepts. The branch is not converted
   to PDF, and that stays a separate decision: SII never published one. Legal
   texts and regime manuals have not started, so the corpus covers four families
   of five.
