@@ -9,6 +9,8 @@
 * [circu7.pdf](./circu7.pdf)
 * [circu8.pdf](./circu8.pdf)
 * [circu8.source.txt](./circu8.source.txt)
+* [circu8_suplemento.blocked.txt](./circu8_suplemento.blocked.txt)
+* [circu8_suplemento.pdf](./circu8_suplemento.pdf)
 * [circu9.pdf](./circu9.pdf)
 * [circu10.pdf](./circu10.pdf)
 * [circu11.pdf](./circu11.pdf)

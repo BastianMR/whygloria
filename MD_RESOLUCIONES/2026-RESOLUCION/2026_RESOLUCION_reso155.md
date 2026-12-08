@@ -11,7 +11,7 @@ impuestos: ["renta"]
 formularios: []
 regimen: ["no-aplica"]
 ref_legal: []
-status_vigencia: "desconocido"
+status_vigencia: "vigente"
 replaced_by: []
 relaciones: [{"type": "deroga", "target_type": "circular", "target_number": 4, "target_year": 2019, "raw_text": "Derógase a contar de esta fecha, la Circular Conjunta N° 4, de 29 de marzo de 2019, de la Tesorería General de la República."}]
 ---

@@ -11,8 +11,8 @@ impuestos: ["renta", "segunda-categoria"]
 formularios: []
 regimen: ["no-aplica"]
 ref_legal: ["Arts 42 N° 1, 43 al 47 y 52 bis de la Ley sobre Impuesto a la Renta."]
-status_vigencia: "vigente"
-replaced_by: []
+status_vigencia: "derogado"
+replaced_by: ["MD_RESOLUCIONES/2026-RESOLUCION/2026_RESOLUCION_reso155.md"]
 relaciones: []
 ---
 

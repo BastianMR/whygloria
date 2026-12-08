@@ -59,5 +59,7 @@
 * [circu57.pdf](./circu57.pdf)
 * [circu58.pdf](./circu58.pdf)
 * [circu58.source.txt](./circu58.source.txt)
+* [circu58_suplemento.blocked.txt](./circu58_suplemento.blocked.txt)
+* [circu58_suplemento.pdf](./circu58_suplemento.pdf)
 * [circu59.pdf](./circu59.pdf)
 * [circu60.pdf](./circu60.pdf)

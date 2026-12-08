@@ -19,6 +19,8 @@
 * [circu17.pdf](./circu17.pdf)
 * [circu18.pdf](./circu18.pdf)
 * [circu18.source.txt](./circu18.source.txt)
+* [circu18_suplemento.blocked.txt](./circu18_suplemento.blocked.txt)
+* [circu18_suplemento.pdf](./circu18_suplemento.pdf)
 * [circu19.pdf](./circu19.pdf)
 * [circu20.pdf](./circu20.pdf)
 * [circu21.pdf](./circu21.pdf)

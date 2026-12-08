@@ -3,4 +3,4 @@ row: Resolución Multa art. 97 y Clausura de Local.
 page: https://www.sii.cl/ayudas/formularios/3094-3099.html
 classification: IVA
 reason: the row links no document
-retrieved: 2026-11-14
+retrieved: 2026-12-07

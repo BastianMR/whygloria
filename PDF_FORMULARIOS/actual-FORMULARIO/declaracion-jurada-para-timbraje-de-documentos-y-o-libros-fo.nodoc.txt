@@ -2,4 +2,4 @@ row: Declaración jurada para timbraje de documentos y/o libros ( form.3230 )
 page: https://www.sii.cl/ayudas/formularios/3094-3105.html
 owner: https://www.sii.cl/ayudas/formularios/3094-3100.html
 reason: the document is listed first by another category page
-retrieved: 2026-11-14
+retrieved: 2026-12-07

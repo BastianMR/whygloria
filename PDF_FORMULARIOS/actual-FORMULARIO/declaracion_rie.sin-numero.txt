@@ -1,4 +1,4 @@
 row: Declaración Jurada Simple para efectos de la Inscripción en el Registro de Inversiones en el Extranjero.
 page: https://www.sii.cl/ayudas/formularios/3094-3105.html
 reason: the row prints no number, so the document has no identity
-retrieved: 2026-11-14
+retrieved: 2026-12-07
