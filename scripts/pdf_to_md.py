@@ -107,6 +107,30 @@ def is_html_folder(name: str) -> bool:
     return kind == "OFICIO" and sii_pdfs.oficio_branch(int(year)) == "html"
 
 
+def unique_sources(candidates: list[Path]) -> list[Path]:
+    """One entry per document, staged copy first.
+
+    A source can sit in two places at once: the staging folder under
+    `SIN_PROCESAR/` and the `PDF_*` mirror it was published to. Both hold the same
+    document byte for byte, so handing docling both costs a second conversion for
+    nothing -- and when the first attempt fails the concept is still missing, so
+    the second copy is retried inside the same run. Keeping one entry per file name
+    makes the cost proportional to the documents, not to the copies. The staged
+    copy wins because it is the one the pipeline last received; the mirror holds
+    what was already published from it.
+    """
+    chosen: dict[str, Path] = {}
+    for path in sorted(candidates):
+        held = chosen.get(path.name)
+        if held is None or _staged_rank(path) < _staged_rank(held):
+            chosen[path.name] = path
+    return sorted(chosen.values())
+
+
+def _staged_rank(path: Path) -> int:
+    return 0 if path.is_relative_to(sii_pdfs.RAW) else 1
+
+
 def needs_docling(sources: dict[str, list[Path]]) -> bool:
     """Whether the selection still has a PDF to convert.
 
@@ -294,7 +318,7 @@ def main() -> int:
                 candidates += sii_pdfs.suplemento_sources(folder)
             else:
                 candidates += [p for pattern in patterns for p in folder.glob(pattern)]
-        for pdf in sorted(candidates):
+        for pdf in unique_sources(candidates):
             if args.limit and converted >= args.limit:
                 break
             found = keys([pdf.name])
